@@ -1,0 +1,179 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroBackground from '../components/HeroBackground';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('writing');
+const sortedPosts = allPosts.sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
+const recentPosts = sortedPosts.slice(0, 5);
+
+const allTags = [...new Set(allPosts.flatMap((p) => p.data.tags))].sort();
+---
+
+<Base title="Home">
+  <section class="relative min-h-[65vh] overflow-hidden pt-16">
+    <HeroBackground client:load />
+
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-gradient-7/30 to-gradient-7" />
+
+    <div class="relative z-10 mx-auto max-w-2xl px-6 py-16 md:py-24">
+      <h1 class="hero-animate mb-4 text-4xl font-heading font-semibold text-gradient-8 md:text-5xl" style="animation: fade-in-up 500ms ease-out both">
+        SkaldByDash
+      </h1>
+      <p class="hero-animate mb-2 text-lg text-gradient-1" style="animation: fade-in-up 500ms ease-out 150ms both">
+        Technical writing on distributed systems, Rust, and the tools we build.
+      </p>
+      <p class="hero-animate text-sm text-gradient-8/85" style="animation: fade-in-up 500ms ease-out 300ms both; text-shadow: 0 1px 8px oklch(0 0 0 / 0.5)">
+        Long-form, journey-oriented explorations at the intersection of technology and human experience.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-2xl px-6 pt-8 pb-6">
+    <ul class="flex flex-wrap gap-2" id="tag-filter">
+      <li>
+        <button data-tag="all" class="tag-btn cursor-pointer rounded-sm px-3 py-1 text-sm no-underline transition-colors bg-gradient-2/15 text-gradient-8 hover:bg-gradient-2/25">
+          All
+        </button>
+      </li>
+      {
+        allTags.map((tag) => (
+          <li>
+            <button data-tag={tag} class="tag-btn cursor-pointer rounded-sm px-3 py-1 text-sm no-underline transition-colors bg-gradient-2/10 text-gradient-6 hover:bg-gradient-2/20">
+              {tag}
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mx-auto max-w-2xl px-6 pb-16">
+    <h2 class="mb-8 text-2xl font-heading font-semibold text-gradient-8">
+      Recent Writing
+    </h2>
+
+    <ul class="space-y-8" id="post-list">
+      {
+        recentPosts.map((post) => (
+          <li class="border-b border-gradient-2/10 pb-8 last:border-0" data-tags={post.data.tags.join(',')}>
+            <a
+              href={`/writing/${post.id}`}
+              class="group block no-underline"
+            >
+              <h3 class="mb-1.5 text-xl font-heading font-semibold text-gradient-8 group-hover:text-gradient-1 transition-colors">
+                {post.data.title}
+              </h3>
+              <p class="mb-2 text-sm leading-relaxed text-gradient-5">
+                {post.data.description}
+              </p>
+              <div class="flex items-center gap-3 text-xs text-gradient-5">
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {post.data.pubDate.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                  })}
+                </time>
+                <span aria-hidden="true" class="text-gradient-2/40">·</span>
+                <ul class="flex gap-2">
+                  {
+                    post.data.tags.map((tag) => (
+                      <li class="rounded-sm bg-gradient-2/10 px-2 py-0.5 text-gradient-6">
+                        {tag}
+                      </li>
+                    ))
+                  }
+                </ul>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<script>
+  const filter = document.getElementById('tag-filter');
+  const posts = document.querySelectorAll('#post-list > li');
+  const buttons = filter?.querySelectorAll('.tag-btn');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const animMap = new Map();
+
+  function animateOut(post) {
+    animMap.get(post)?.cancel();
+    post.style.display = '';
+
+    const anim = post.animate(
+      reducedMotion
+        ? [{ opacity: '1' }, { opacity: '0' }]
+        : [
+            { opacity: '1', transform: 'translateY(0)' },
+            { opacity: '0', transform: 'translateY(-8px)' },
+          ],
+      { duration: reducedMotion ? 400 : 250, easing: 'ease-out', fill: 'forwards' },
+    );
+
+    anim.onfinish = () => {
+      post.style.display = 'none';
+      anim.cancel();
+      animMap.delete(post);
+    };
+  }
+
+  function animateIn(post) {
+    animMap.get(post)?.cancel();
+    post.style.display = '';
+    post.style.opacity = '0';
+    if (!reducedMotion) post.style.transform = 'translateY(-8px)';
+    post.offsetHeight;
+
+    const anim = post.animate(
+      reducedMotion
+        ? [{ opacity: '0' }, { opacity: '1' }]
+        : [
+            { opacity: '0', transform: 'translateY(-8px)' },
+            { opacity: '1', transform: 'translateY(0)' },
+          ],
+      { duration: reducedMotion ? 400 : 350, easing: 'ease-out' },
+    );
+
+    anim.onfinish = () => {
+      post.style.opacity = '';
+      post.style.transform = '';
+      animMap.delete(post);
+    };
+  }
+
+  if (filter && buttons) {
+    filter.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tag-btn');
+      if (!btn) return;
+
+      const tag = btn.dataset.tag;
+
+      buttons.forEach((b) => {
+        b.classList.remove('bg-gradient-2/15', 'text-gradient-8');
+        b.classList.add('bg-gradient-2/10', 'text-gradient-6');
+      });
+      btn.classList.remove('bg-gradient-2/10', 'text-gradient-6');
+      btn.classList.add('bg-gradient-2/15', 'text-gradient-8');
+
+      posts.forEach((post) => {
+        const postTags = post.dataset.tags?.split(',') ?? [];
+        const shouldShow = tag === 'all' || postTags.includes(tag);
+        const isVisible = post.style.display !== 'none';
+
+        if (shouldShow) {
+          if (!isVisible) animateIn(post);
+        } else {
+          if (isVisible) animateOut(post);
+        }
+      });
+    });
+  }
+</script>

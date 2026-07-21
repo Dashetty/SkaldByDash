@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Lora", serif;
+  --font-body: "Space Mono", monospace;
+
+  --color-gradient-1: oklch(0.755 0.115 82);
+  --color-gradient-2: oklch(0.704 0.074 80);
+  --color-gradient-3: oklch(0.704 0.074 80);
+  --color-gradient-4: oklch(0.344 0.053 71);
+  --color-gradient-5: oklch(0.65 0.065 82);
+  --color-gradient-6: oklch(0.704 0.074 80);
+  --color-gradient-7: oklch(0.248 0.033 77);
+  --color-gradient-8: oklch(0.88 0.047 81);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-gradient-7);
+    color: var(--color-gradient-8);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  ::selection {
+    background-color: var(--color-gradient-1);
+    color: var(--color-gradient-7);
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-animate {
+    animation-name: fade-in !important;
+    animation-duration: 700ms !important;
+    animation-delay: 0ms !important;
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}

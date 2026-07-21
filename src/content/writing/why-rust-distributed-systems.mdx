@@ -1,0 +1,57 @@
+---
+title: Why Rust for Distributed Systems
+description: A deep dive into the language features that make Rust an increasingly compelling choice for building infrastructure.
+pubDate: 2026-07-20
+tags:
+  - rust
+  - distributed-systems
+---
+
+Rust is not the first language that comes to mind when you think "distributed systems." That honor still belongs to Go, Erlang, and Java.
+
+But something has shifted in the last few years. More projects are betting on Rust:
+
+- **TiKV** — a distributed key-value store
+- **Redpanda** — a Kafka-compatible streaming platform
+- **Lapite** — a consensus protocol implemented in Rust
+- **Polar** — a distributed SQL database
+
+What makes Rust work for this space?
+
+## Zero-cost abstractions
+
+Rust's async model compiles down to state machines. There's no runtime garbage collector, no stop-the-world pauses. For latency-sensitive distributed systems, this matters.
+
+```rust
+use tokio::net::TcpListener;
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let listener = TcpListener::bind("127.0.0.1:8080").await?;
+
+    loop {
+        let (mut socket, _) = listener.accept().await?;
+
+        tokio::spawn(async move {
+            let mut buf = vec![0; 1024];
+            let n = socket.read(&mut buf).await.unwrap();
+            socket.write_all(&buf[..n]).await.unwrap();
+        });
+    }
+}
+```
+
+Every spawned task here is lightweight — a single allocation, no GC.
+
+## Memory safety without a runtime
+
+Distributed systems crash. That's a fact. But Rust eliminates a whole category of crashes at compile time — null pointer dereferences, buffer overflows, use-after-free. In a system handling millions of requests, that's not a nice-to-have; it's a prerequisite.
+
+> "Rust gives you the control of C with the safety of a modern language." — The Rust Book
+
+## The ecosystem grows
+
+The tokio ecosystem now rivals Go's standard library for networking. Libraries like `raft-rs` (Raft consensus), `quinn` (QUIC), and `tonic` (gRPC) make production-grade distributed systems possible in pure Rust.
+
+The real question isn't whether Rust _can_ do distributed systems. It's whether the ergonomics will keep improving. Early signs say yes.

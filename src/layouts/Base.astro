@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} — SkaldByDash</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="fixed top-0 left-0 right-0 z-50 bg-transparent">
+      <nav class="mx-auto flex max-w-4xl items-center justify-center px-6 py-5">
+        <ul class="flex items-center gap-8">
+          <li><a href="/" class="text-sm no-underline text-gradient-8/85 hover:text-gradient-8 transition-all" style="text-shadow: 0 1px 3px oklch(0 0 0 / 0.25)">Home</a></li>
+          <li><a href="/writing" class="text-sm no-underline text-gradient-8/85 hover:text-gradient-8 transition-all" style="text-shadow: 0 1px 3px oklch(0 0 0 / 0.25)">Writing</a></li>
+          <li><a href="/about" class="text-sm no-underline text-gradient-8/85 hover:text-gradient-8 transition-all" style="text-shadow: 0 1px 3px oklch(0 0 0 / 0.25)">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="border-t border-gradient-2/10">
+      <div class="mx-auto flex max-w-4xl flex-col items-center gap-2 px-6 py-8 text-sm text-gradient-5">
+        <p>© {new Date().getFullYear()} SkaldByDash. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

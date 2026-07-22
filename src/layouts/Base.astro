@@ -1,5 +1,10 @@
 ---
 import '../styles/global.css';
+import '@fontsource-variable/lora';
+import '@fontsource/space-mono/400.css';
+import '@fontsource/space-mono/400-italic.css';
+import '@fontsource/space-mono/700.css';
+import '@fontsource/space-mono/700-italic.css';
 
 export interface Props {
   title: string;
@@ -19,20 +24,20 @@ const { title, description } = Astro.props;
     <meta name="generator" content={Astro.generator} />
     <title>{title} — SkaldByDash</title>
     <meta name="description" content={description} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
     <header class="fixed top-0 left-0 right-0 z-50 bg-transparent">
       <nav class="mx-auto flex max-w-4xl items-center justify-center px-6 py-5">
         <ul class="flex items-center gap-10">
-          <li><a href="/" class="text-base no-underline text-gradient-8 hover:text-gradient-4 transition-colors">Home</a></li>
-          <li><a href="/writing" class="text-base no-underline text-gradient-8 hover:text-gradient-4 transition-colors">Writing</a></li>
-          <li><a href="/about" class="text-base no-underline text-gradient-8 hover:text-gradient-4 transition-colors">About</a></li>
+          <li>
+            <a href="/" data-cuelume-press="bloom" class="nav-link text-base no-underline text-gradient-8 hover:text-gradient-4 transition-colors">Home</a>
+          </li>
+          <li>
+            <a href="/writing" data-cuelume-press="bloom" class="nav-link text-base no-underline text-gradient-8 hover:text-gradient-4 transition-colors">Writing</a>
+          </li>
+          <li>
+            <a href="/about" data-cuelume-press="bloom" class="nav-link text-base no-underline text-gradient-8 hover:text-gradient-4 transition-colors">About</a>
+          </li>
         </ul>
       </nav>
     </header>
@@ -48,3 +53,8 @@ const { title, description } = Astro.props;
     </footer>
   </body>
 </html>
+
+<script>
+  import { bind } from 'cuelume';
+  bind();
+</script>

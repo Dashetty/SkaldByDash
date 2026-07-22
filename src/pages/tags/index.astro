@@ -25,10 +25,11 @@ const sortedTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]);
           <li>
             <a
               href={`/tags/${tag}`}
+              data-cuelume-press="droplet"
               class="inline-flex items-center gap-1.5 rounded-sm bg-gradient-2/10 px-3 py-1.5 text-sm no-underline text-gradient-6 hover:bg-gradient-2/20 transition-colors"
             >
               {tag}
-              <span class="text-xs text-gradient-5">({count})</span>
+              <span class="text-xs tabular-nums text-gradient-5">({count})</span>
             </a>
           </li>
         ))

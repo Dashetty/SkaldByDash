@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-heading: "Lora", serif;
+  --font-heading: "Lora Variable", "Lora", serif;
   --font-body: "Space Mono", monospace;
 
   --color-gradient-1: oklch(0.755 0.115 82);
@@ -28,12 +28,15 @@
     font-family: var(--font-body);
     background-color: var(--color-gradient-7);
     color: var(--color-gradient-8);
+    line-height: 1.6;
+    font-synthesis: none;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     font-weight: 600;
-    line-height: 1.2;
+    line-height: 1.15;
+    text-wrap: balance;
   }
 
   ::selection {
@@ -44,6 +47,40 @@
   @keyframes fade-in {
     from { opacity: 0; }
     to { opacity: 1; }
+  }
+}
+
+/* === NAV LINK UNDERLINE === */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--color-gradient-1);
+  border-radius: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+}
+
+/* === TAG HOVER SCALE === */
+.tag-btn {
+  transition: transform 0.2s var(--ease-out), background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .tag-btn:hover {
+    transform: scale(1.03);
   }
 }
 

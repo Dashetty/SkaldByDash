@@ -95,6 +95,7 @@
 
 .shader-fade-in {
   animation: fade-in 300ms var(--ease-out) 150ms both;
+  will-change: opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {

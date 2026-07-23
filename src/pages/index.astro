@@ -23,11 +23,14 @@ const allTags = [...new Set(allPosts.flatMap((p) => p.data.tags))].sort();
         <h1 class="mb-4 text-4xl font-heading font-semibold text-gradient-8 text-balance md:text-5xl">
           SkaldByDash
         </h1>
-        <p class="mb-2 text-lg text-gradient-8">
-          Technical writing on distributed systems, Rust, and the tools we build.
+        <p class="mb-2 text-sm text-gradient-8/80 text-balance">
+          Skald  /skôld/ — n. A Viking poet who chronicled events in verse.
         </p>
-        <p class="text-sm text-gradient-8/85" style="text-shadow: 0 1px 8px oklch(0 0 0 / 0.5)">
-          Long-form, journey-oriented explorations at the intersection of technology and human experience.
+        <p class="mb-2 text-lg text-gradient-8">
+          Welcome, I am Hardeep Dilip Shetty — aka Dash.
+        </p>
+        <p class="text-sm text-gradient-8/80 text-pretty">
+          This space is for the stuff I figured out and wanted to share: system design, Python, AI, and everything else a curious engineer runs into.
         </p>
       </div>
     </div>
@@ -41,14 +44,14 @@ const allTags = [...new Set(allPosts.flatMap((p) => p.data.tags))].sort();
     <div class="mb-8" style="animation: fade-in 300ms var(--ease-out) 750ms both">
       <ul class="flex flex-wrap gap-2" id="tag-filter">
         <li>
-          <button data-tag="all" data-cuelume-release="release" class="tag-btn cursor-pointer rounded-sm px-3 py-1 text-sm no-underline bg-gradient-2/15 text-gradient-8 hover:bg-gradient-2/25 active:scale-[0.97]">
+          <button data-tag="all" data-cuelume-release="release" class="tag-btn cursor-pointer select-none rounded-sm px-3 py-1 text-sm no-underline bg-gradient-2/15 text-gradient-8 hover:bg-gradient-2/25 active:scale-[0.96]">
             All
           </button>
         </li>
         {
           allTags.map((tag) => (
             <li>
-              <button data-tag={tag} data-cuelume-press="droplet" class="tag-btn cursor-pointer rounded-sm px-3 py-1 text-sm no-underline bg-gradient-2/10 text-gradient-6 hover:bg-gradient-2/20 active:scale-[0.97]">
+              <button data-tag={tag} data-cuelume-press="droplet" class="tag-btn cursor-pointer select-none rounded-sm px-3 py-1 text-sm no-underline bg-gradient-2/10 text-gradient-6 hover:bg-gradient-2/20 active:scale-[0.96]">
                 {tag}
               </button>
             </li>

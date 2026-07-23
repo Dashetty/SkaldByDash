@@ -41,7 +41,7 @@ const allTags = [...new Set(allPosts.flatMap((p) => p.data.tags))].sort();
     <div class="mb-8" style="animation: fade-in 300ms var(--ease-out) 750ms both">
       <ul class="flex flex-wrap gap-2" id="tag-filter">
         <li>
-          <button data-tag="all" data-cuelume-press="droplet" class="tag-btn cursor-pointer rounded-sm px-3 py-1 text-sm no-underline bg-gradient-2/15 text-gradient-8 hover:bg-gradient-2/25 active:scale-[0.97]">
+          <button data-tag="all" data-cuelume-release="release" class="tag-btn cursor-pointer rounded-sm px-3 py-1 text-sm no-underline bg-gradient-2/15 text-gradient-8 hover:bg-gradient-2/25 active:scale-[0.97]">
             All
           </button>
         </li>

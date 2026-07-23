@@ -37,6 +37,7 @@
     font-weight: 600;
     line-height: 1.15;
     text-wrap: balance;
+    letter-spacing: -0.025em;
   }
 
   ::selection {

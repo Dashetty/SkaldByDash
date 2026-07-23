@@ -63,7 +63,6 @@ const allTags = [...new Set(allPosts.flatMap((p) => p.data.tags))].sort();
           <li class="post-animate border-b border-gradient-2/10 pb-8 last:border-0" data-tags={post.data.tags.join(',')} style={`animation: fade-in 250ms var(--ease-out) ${900 + i * 60}ms both`}>
             <a
               href={`/writing/${post.id}`}
-              data-cuelume-press="success"
               class="group block no-underline"
             >
               <h3 class="mb-1.5 text-xl font-heading font-semibold text-gradient-8 group-hover:text-gradient-1 transition-colors">

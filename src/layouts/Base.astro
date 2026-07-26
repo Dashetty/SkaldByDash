@@ -9,9 +9,10 @@ import '@fontsource/space-mono/700-italic.css';
 export interface Props {
   title: string;
   description?: string;
+  isHome?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, isHome } = Astro.props;
 ---
 
 <!doctype html>
@@ -19,30 +20,36 @@ const { title, description } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon_io/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon_io/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon_io/favicon-16x16.png" />
+    <link rel="icon" href="/images/favicon_io/favicon.ico" />
+    <link rel="manifest" href="/images/favicon_io/site.webmanifest" />
     <meta name="generator" content={Astro.generator} />
     <title>{title} — SkaldByDash</title>
     <meta name="description" content={description} />
   </head>
-  <body>
+  <body class={isHome ? 'home-page' : ''}>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-sm focus:bg-gradient-7 focus:px-4 focus:py-2 focus:text-sm focus:text-gradient-8 focus:outline-none focus:ring-2 focus:ring-gradient-1">
+      Skip to content
+    </a>
     <header class="fixed top-0 left-0 right-0 z-50 bg-transparent">
       <nav class="mx-auto flex max-w-4xl items-center justify-center px-6 py-5">
         <ul class="flex items-center gap-10">
           <li>
-            <a href="/" class="nav-link text-base no-underline text-gradient-8 transition-colors">Home</a>
+            <a href="/" class="nav-link text-base no-underline text-gradient-8 transition hover:scale-[0.96] hover:brightness-125">Home</a>
           </li>
           <li>
-            <a href="/writing" class="nav-link text-base no-underline text-gradient-8 transition-colors">Writing</a>
+            <a href="/writing" class="nav-link text-base no-underline text-gradient-8 transition hover:scale-[0.96] hover:brightness-125">Writing</a>
           </li>
           <li>
-            <a href="/about" class="nav-link text-base no-underline text-gradient-8 transition-colors">About</a>
+            <a href="/about" class="nav-link text-base no-underline text-gradient-8 transition hover:scale-[0.96] hover:brightness-125">About</a>
           </li>
         </ul>
       </nav>
     </header>
 
-    <main>
+    <main id="main-content">
       <slot />
     </main>
 

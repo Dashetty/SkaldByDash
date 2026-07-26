@@ -17,6 +17,7 @@
 @layer base {
   :root {
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-ui: cubic-bezier(.4, 0, .2, 1);
   }
 
   html {
@@ -75,12 +76,17 @@
   border-radius: 1px;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.3s var(--ease-out);
+  transition: transform 0.3s var(--ease-ui);
 }
 
 /* === TAG HOVER SCALE === */
 .tag-btn {
-  transition: transform 0.2s var(--ease-out), background-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.12s var(--ease-ui), background-color 0.2s var(--ease-ui), color 0.2s var(--ease-ui);
+}
+
+/* === HOME PAGE: hide golden underline (invisible against shader) === */
+.home-page .nav-link::after {
+  display: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -99,10 +105,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-text-group {
-    animation-name: fade-in !important;
-    animation-duration: 400ms !important;
-    animation-delay: 0ms !important;
+  .hero-text-group > * {
+    animation: fade-in 400ms ease 0ms both !important;
   }
   .post-animate {
     animation-duration: 400ms !important;

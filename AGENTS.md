@@ -35,7 +35,9 @@ The five canonical roles use default label strings. See `docs/agents/triage-labe
 
 Single-context layout — `CONTEXT.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.
 
-## Session Changelog — July 22–23, 2026
+## Session Changelog
+
+### July 22–23, 2026 — Initial Setup & Typography
 
 ### 1. Self-host Google Fonts
 - **Removed** all Google Fonts CDN `<link>` tags from `Base.astro` (preconnects + stylesheet)
@@ -74,3 +76,40 @@ Single-context layout — `CONTEXT.md` + `docs/adr/` at the repo root. See `docs
 ### 5. Spacing & Layout
 - **Increased top padding**: All listing/detail pages (writing.astro, about.astro, tags/index.astro, tags/[tag].astro, PostLayout.astro) changed from `pt-20 md:py-16` → `pt-36 md:py-28` — giving ~5.5rem visible gap above headings on mobile (nav is ~3.5rem)
 - **Sticky footer**: Added flexbox sticky footer to `global.css` — `body { display: flex; flex-direction: column; min-height: 100vh; }` and `main { flex: 1; }` — footer stays at bottom on short pages
+
+### 6. Hero Copy Refresh (July 23)
+- Replaced generic "distributed systems, Rust" hero copy with personal content (dictionary definition, author intro)
+- About page body text bumped from 14px to 16px
+- Added `will-change: opacity` to shader to prevent first-frame stutter
+
+### July 26, 2026 — Hero Design, Easing Audit, & Codebase Cleanup
+
+### 7. Hero Design Overhaul
+- **Welcome line split**: "Welcome," now its own line at `text-xl`; "I am Hardeep Dilip Shetty — aka Dash." on the line below at `text-lg` with name in Lora (font-heading)
+- **Optical weight matching**: Name weight fine-tuned from 600 → 550 → 500 to optically match the larger title weight
+- **Final simplification**: Removed Welcome, name, and description lines entirely. Hero is now 2 lines: title + definition. The definition's `mb-8` → `mb-16` for generous breathing room before Recent Writing.
+- Bio content lives exclusively on the About page.
+
+### 8. Easing Audit (via review-animations skill)
+- **Restored `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`** — the strong custom deceleration curve for all entrance animations (was replaced with standard `ease-out` keyword, now reverted)
+- **Added `--ease-ui: cubic-bezier(.4, 0, .2, 1)`** — dedicated curve for UI interaction transitions (fast start, soft landing)
+- **All entrance animations** (shader, hero, h2, posts) now use `var(--ease-out)` custom curve instead of standard `ease-out`
+- **WAAPI animateIn** now uses custom curve string for consistency
+- **Tag button press**: 200ms → 120ms (within 100-160ms button press budget)
+- **All UI moves** (nav underline, tag hover, prose link color) use `var(--ease-ui)`
+
+### 9. Landing Page Nav Underline Removed
+- Golden hover underline on nav links hidden on the home page (invisible against Paper Warp shader gold tones)
+- Added `isHome` prop to `Base.astro`; `.home-page .nav-link::after { display: none; }`
+- Underline still works on Writing and About pages (solid dark background)
+
+### 10. Codebase Audit Fixes
+- **PostLayout h1**: Added `md:text-4xl` for responsive consistency with listing pages
+- **Font weight**: Changed inline `style="font-weight: 550"` to Tailwind's `font-[550]` for consistency
+- **Tag button hit area**: `py-1` → `py-2` for larger touch targets (~22px → ~30px)
+- **Skip link**: Added skip-to-content accessibility link to `Base.astro`
+
+### 11. Nav Hover Press Feedback
+- Nav links now have `hover:scale-[0.96]` + `hover:brightness-125` — a tactile compression + subtle glow on hover
+- Both animate via Tailwind's `transition` utility (covers transform, filter, color)
+- Works alongside the existing golden underline slide-in

@@ -113,3 +113,42 @@ Single-context layout — `CONTEXT.md` + `docs/adr/` at the repo root. See `docs
 - Nav links now have `hover:scale-[0.96]` + `hover:brightness-125` — a tactile compression + subtle glow on hover
 - Both animate via Tailwind's `transition` utility (covers transform, filter, color)
 - Works alongside the existing golden underline slide-in
+
+### July 27, 2026 — Back Link, Better UI Polish, Post Navigation & Content
+
+### 12. Back to Writing Link (Post Pages)
+- Added `← Back to Writing` link above the `<h1>` in `PostLayout.astro` — static link to `/writing`
+- Uses inline SVG arrow (proper left arrow with crossbar, not chevron), `text-sm`, `text-gradient-5`, `hover:text-gradient-1`, `active:scale-[0.96]`, `inline-flex items-center gap-2`
+- Same pattern added to `tags/[tag].astro` for tag-filtered listings
+- `inline-flex items-center` ensures perfect vertical centering of SVG arrow and text
+
+### 13. Tag Page Back Link
+- Added identical `← Back to Writing` link to `tags/[tag].astro` above the tag `<h1>`
+- Consistent pattern — same SVG, same classes, same behavior
+
+### 14. Code Block Scrollbar Improvements
+- Added `-webkit-overflow-scrolling: touch` for iOS momentum scrolling on `<pre>` blocks
+- Added `white-space: pre` to explicitly prevent code wrapping
+- Custom WebKit scrollbar styles: 8px height, transparent track, semi-transparent thumb with hover state
+- Firefox scrollbar via `scrollbar-color` (matching thumb color)
+
+### 15. Color Scheme & Dark Mode
+- Added `style="color-scheme: dark"` to `<html>` in `Base.astro` — fixes native scrollbar and input colors for dark theme (per Vercel web-interface-guidelines)
+
+### 16. RSS Feed Link
+- Added RSS icon SVG and "RSS" text link to footer in `Base.astro`, linking to `/rss.xml`
+- `aria-label="Subscribe via RSS"` for accessibility, `aria-hidden="true"` on decorative icon
+
+### 17. Post Content Width
+- Changed `max-w-2xl` → `max-w-3xl` on article container in `PostLayout.astro` — gives ~100px more breathing room for code blocks and text on desktop
+
+### 18. Read Time Display
+- Computed from `post.body` in `[...slug].astro`: strips MDX imports/exports, counts words at 200 wpm, passes as `readTime` prop
+- Displayed as `{n} min read` in post header metadata between date and tags
+
+### 19. Previous / Next Post Navigation
+- Added prev/next post navigation below article content in `PostLayout.astro`
+- `[...slug].astro` sorts all posts by date, finds current index, passes adjacent posts as `prevPost`/`nextPost` props
+- Responsive 2-column grid on desktop (`sm:grid-cols-2`), single column on mobile
+- Shows "← Newer" / "Older →" arrows with post titles in heading font
+- Only renders when there's at least one adjacent post

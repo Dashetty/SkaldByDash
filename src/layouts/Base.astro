@@ -16,7 +16,7 @@ const { title, description, isHome } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" style="color-scheme: dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -54,7 +54,28 @@ const { title, description, isHome } = Astro.props;
     </main>
 
     <footer class="border-t border-gradient-2/10">
-      <div class="mx-auto flex max-w-4xl flex-col items-center gap-2 px-6 py-8 text-sm text-gradient-5">
+      <div class="mx-auto flex max-w-4xl flex-col items-center gap-3 px-6 py-8 text-sm text-gradient-5">
+        <a
+          href="/rss.xml"
+          class="inline-flex items-center gap-1.5 no-underline text-gradient-5 hover:text-gradient-1 transition-colors"
+          aria-label="Subscribe via RSS"
+        >
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 11a9 9 0 0 1 9 9" />
+            <path d="M4 4a16 16 0 0 1 16 16" />
+            <circle cx="5" cy="19" r="1" />
+          </svg>
+          RSS
+        </a>
         <p>© {new Date().getFullYear()} SkaldByDash. All rights reserved.</p>
       </div>
     </footer>

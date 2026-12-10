@@ -6,3 +6,9 @@ dist/
 .env.*
 .DS_Store
 *.local
+future-plan.md
+
+# Build/tooling noise
+*.tsbuildinfo
+pnpm-debug.log*
+.pnpm-store/

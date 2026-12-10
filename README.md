@@ -1,10 +1,10 @@
 # SkaldByDash
 
-Personal blog of Hardeep Dilip Shetty ("Dash") — technical writing on distributed
-systems, Rust, and the craft of building. Built with Astro 7 (static output),
-Tailwind 4, and React for the hero shader.
+Personal blog of Hardeep Dilip Shetty ("Dash") — writing in public about the
+software he is learning to build, and what made it click. Built with Astro 7
+(static output), Tailwind 4, and React for the hero shader.
 
-Live at <https://skalddash.dev>.
+Live at <https://skalddash.dev> (domain pending — see `SITE_URL` below).
 
 ## Requirements
 
@@ -22,6 +22,19 @@ Live at <https://skalddash.dev>.
 | `pnpm check`      | Type-check `.astro`, `.ts`, and content   |
 
 The dev server runs in the background: `pnpm astro dev status | logs | stop`.
+
+## Setting the domain
+
+Canonical URLs, Open Graph images, the sitemap, RSS and `robots.txt` all need an
+absolute origin. It comes from `SITE_URL`:
+
+```sh
+cp .env.example .env   # then set SITE_URL=https://your-domain.dev
+```
+
+If `SITE_URL` is unset the build falls back to `https://skalddash.dev` and prints
+a warning. Deploying without setting it means every shared link and every
+canonical URL points at the wrong domain.
 
 ## Writing a post
 

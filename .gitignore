@@ -2,11 +2,14 @@ node_modules/
 dist/
 .astro/
 .vscode/
-.env
-.env.*
 .DS_Store
 *.local
 future-plan.md
+
+# Local env; .env.example is committed as documentation
+.env
+.env.*
+!.env.example
 
 # Build/tooling noise
 *.tsbuildinfo

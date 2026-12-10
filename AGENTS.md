@@ -152,3 +152,40 @@ Single-context layout — `CONTEXT.md` + `docs/adr/` at the repo root. See `docs
 - Responsive 2-column grid on desktop (`sm:grid-cols-2`), single column on mobile
 - Shows "← Newer" / "Older →" arrows with post titles in heading font
 - Only renders when there's at least one adjacent post
+
+### July 28, 2026 — Toolchain, SEO & Content Pipeline
+
+### 20. Package Manager Migrated to pnpm
+- Repo had both `package-lock.json` (npm) and `pnpm-lock.yaml`; the trees disagreed, so `react/jsx-dev-runtime` failed to resolve and the dev server died with a misleading `module is not defined`
+- `react` / `react-dom` were only *optional peers* of `@astrojs/react` — npm auto-installs those, pnpm does not. Now explicit dependencies
+- Removed `package-lock.json`; committed `pnpm-lock.yaml` + `pnpm-workspace.yaml`; `packageManager` pinned in `package.json`
+
+### 21. Type-Check Gate + CI
+- Added `@astrojs/check` and `typescript@^6` (7 is unsupported by Volar) with a `pnpm check` script
+- `.github/workflows/ci.yml` runs `check` + `build` on push to `main` and on PRs
+- Fixed the 7 pre-existing type errors it surfaced (implicit `any` in the tag-filter script, possibly-null `e.target`, possible-undefined `post.body`)
+
+### 22. Domain & URL Handling
+- `site` in `astro.config.mjs` now reads `SITE_URL`, falling back to `https://skalddash.dev` with a build warning. See `.env.example`
+- `robots.txt` became a generated endpoint (`src/pages/robots.txt.ts`) so its sitemap URL always matches `site`
+- Verified canonical, `og:image`, sitemap, RSS and robots all follow `SITE_URL`
+
+### 23. Shareability
+- `Base.astro` gained canonical, `og:*`, `twitter:*`, author, theme-color, and RSS autodiscovery; `description` now has a real default instead of rendering empty
+- New props: `image`, `ogType`, `publishedTime`, `updatedTime`
+- `public/og-default.jpg` (1200x630) so link previews aren't blank
+- 404 page; PWA manifest icon paths fixed (they 404'd) and recoloured to the dark palette
+- Inner pages get an opaque header bar — the fixed nav was transparent, so body text scrolled under the nav links
+
+### 24. Content Pipeline Consolidation
+- `src/lib/posts.ts` is now the single source of truth for sorting, tags, dates, read time, drafts
+- **Dates render in UTC.** `pubDate` coerces to UTC midnight, so builds west of UTC displayed the previous day
+- **Tag slugs.** Tags are keyed by slug, so `"Distributed Systems"` no longer needs a space in the URL
+- **Drafts.** `draft: true` is visible in `dev` and excluded from production builds, RSS, tags and prev/next
+- RSS was emitting items in file order, not newest first; read time now ignores fenced code blocks
+- Internal links use trailing slashes to match canonical URLs and the sitemap
+
+### 25. Positioning & Copy
+- Site repositioned from "distributed systems + Rust" to learning in public: broader About page, new `DEFAULT_DESCRIPTION`, RSS description, home `<title>`
+- `hello-world.md` and `why-rust-distributed-systems.mdx` rewritten. Removed a fabricated Rust Book quote and corrected the project list (Redpanda is C++, not Rust)
+- Fonts unchanged: Lora (headings) + Space Mono (body), both self-hosted via `@fontsource`

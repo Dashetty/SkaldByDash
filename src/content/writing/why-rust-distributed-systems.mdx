@@ -1,30 +1,39 @@
 ---
 title: Why Rust for Distributed Systems
-description: A deep dive into the language features that make Rust an increasingly compelling choice for building infrastructure.
+description: What Rust actually buys you when the system has to stay up, and where it still gets in the way.
 pubDate: 2026-07-20
 tags:
   - rust
   - distributed-systems
 ---
 
-Rust is not the first language that comes to mind when you think "distributed systems." That honor still belongs to Go, Erlang, and Java.
+Rust isn't the obvious pick for distributed systems. Go gets you to a working
+node faster, Erlang has spent decades surviving partial failure, and Java
+has more battle-tested infrastructure libraries than anyone can read.
 
-But something has shifted in the last few years. More projects are betting on Rust:
+I still think Rust is worth learning for this work. But the case is narrower than
+"it's fast and it's safe", so I want to be specific about which parts actually
+matter and which are just nice.
 
-- **TiKV** — a distributed key-value store
-- **Redpanda** — a Kafka-compatible streaming platform
-- **Lapite** — a consensus protocol implemented in Rust
-- **Polar** — a distributed SQL database
+## Projects that made the bet
 
-What makes Rust work for this space?
+- **TiKV**: TiDB's distributed key-value store, and probably the clearest proof
+  that Rust can carry a storage engine at this scale.
+- **RisingWave**: a streaming database that keeps its state in object storage.
+- **Materialize**: streaming SQL, built on timely dataflow.
 
-## Zero-cost abstractions
+That's a small list next to Go's. It's also a list where every entry is doing
+real work, not a rewrite of a tutorial.
 
-Rust's async model compiles down to state machines. There's no runtime garbage collector, no stop-the-world pauses. For latency-sensitive distributed systems, this matters.
+## No garbage collector in the latency path
+
+Rust's async compiles into state machines. A task becomes a struct that the
+compiler rewrites at each `await`, so nothing has to scan the heap to decide
+what's still alive.
 
 ```rust
-use tokio::net::TcpListener;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::net::TcpListener;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -35,23 +44,43 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         tokio::spawn(async move {
             let mut buf = vec![0; 1024];
-            let n = socket.read(&mut buf).await.unwrap();
-            socket.write_all(&buf[..n]).await.unwrap();
+            match socket.read(&mut buf).await {
+                Ok(0) => return,
+                Ok(n) => {
+                    let _ = socket.write_all(&buf[..n]).await;
+                }
+                Err(_) => return,
+            }
         });
     }
 }
 ```
 
-Every spawned task here is lightweight — a single allocation, no GC.
+Each task here is an allocation and a state machine, not a thread with its own
+stack. In a system where one slow node can delay an entire request path, that
+removes a class of latency spikes you cannot tune your way out of. You still have
+to think about latency. You just aren't sharing the machine with a collector.
 
-## Memory safety without a runtime
+## The compiler catches the boring half of distributed bugs
 
-Distributed systems crash. That's a fact. But Rust eliminates a whole category of crashes at compile time — null pointer dereferences, buffer overflows, use-after-free. In a system handling millions of requests, that's not a nice-to-have; it's a prerequisite.
+Networks fail, nodes die, requests arrive twice. Rust doesn't help with any of
+that. What it does help with is the layer underneath: null dereferences, buffer
+overflows, use-after-free, data races. These are the failures that make a crash
+hard to reproduce instead of merely annoying, and they're compile errors here
+rather than production incidents.
 
-> "Rust gives you the control of C with the safety of a modern language." — The Rust Book
+Whether that trade is worth the borrow checker depends on what you're building.
+For a service that has to survive a node restart at 3am, I think it is.
 
-## The ecosystem grows
+## The ecosystem is the real risk
 
-The tokio ecosystem now rivals Go's standard library for networking. Libraries like `raft-rs` (Raft consensus), `quinn` (QUIC), and `tonic` (gRPC) make production-grade distributed systems possible in pure Rust.
+The networking side is no longer the problem. `tokio` covers the runtime,
+`tonic` covers gRPC, `quinn` covers QUIC, and `raft-rs` covers consensus.
 
-The real question isn't whether Rust _can_ do distributed systems. It's whether the ergonomics will keep improving. Early signs say yes.
+What's still thin is everything around that: operational tooling, debugging
+experience, the number of people who can join a team and be productive in a week.
+Those gaps close slowly, and they close as more teams take the bet.
+
+I'd put it this way. The borrow checker costs you a rough first week and pays you
+back in production crashes you never have to debug. For infrastructure, that's a
+trade I'd take.

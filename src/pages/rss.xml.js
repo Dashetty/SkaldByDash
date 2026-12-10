@@ -6,7 +6,8 @@ export async function GET(context) {
 
   return rss({
     title: 'SkaldByDash',
-    description: 'Technical writing on distributed systems, Rust, and the tools we build.',
+    description:
+      "Dash writing in public about the software he is learning to build, and what made it click.",
     site: context.site,
     // Newest first, matching every listing page on the site.
     items: posts.map((post) => ({

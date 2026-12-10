@@ -1,6 +1,6 @@
 ---
-title: Hello, World — First Post
-description: The beginning of a long-form journey into distributed systems, Rust, and the craft of building.
+title: Hello, World
+description: Why this blog exists, and what I'll be writing about while I figure it out.
 pubDate: 2026-07-21
 tags:
   - meta
@@ -8,15 +8,26 @@ tags:
 featured: true
 ---
 
-This is the first post on SkaldByDash.
+This is the first post, so it makes sense to say what the place is for.
 
-Every journey begins with a single step — or in this case, a single file. This space is where I'll be writing about distributed systems, programming languages (especially Rust), tooling, and the occasional detour into whatever has caught my attention.
+I'm Hardeep Dilip Shetty, Dash for short. I write to find out what I actually
+understand. If I can't explain something in plain words, I probably don't have
+it yet, and that's usually where a post starts.
 
 ### What to expect
 
-- **Long-form technical writing**: deep dives that take their time
-- **Distributed systems**: consensus protocols, storage engines, the works
-- **Rust**: ownership, async, unsafe, and everything in between
-- **The tools we build**: CLIs, editors, databases, compilers
+Whatever I'm working on. Lately that's been distributed systems and Rust. It
+will probably be Python, data, and a compiler or two before the year is out. I'm
+not going to pretend the list is fixed, and I'm not going to pick a niche to look
+focused.
 
-Stay tuned. The real content starts now.
+The posts will be uneven. Some will be long explanations of a single idea that
+took me a week to get. Some will be three paragraphs about a bug that cost me an
+afternoon. Both are worth writing down.
+
+### How to read this
+
+If a post is wrong, tell me. I'd rather be corrected in public than stay confused
+in private.
+
+That's it. First post done.

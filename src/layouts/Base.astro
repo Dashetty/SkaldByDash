@@ -7,9 +7,9 @@ import '@fontsource/space-mono/700.css';
 import '@fontsource/space-mono/700-italic.css';
 
 const SITE_NAME = 'SkaldByDash';
-const TAGLINE = 'Technical writing on distributed systems, Rust, and the tools we build.';
+const TAGLINE = "Dash writing in public about the software he is learning to build.";
 const DEFAULT_DESCRIPTION =
-  'SkaldByDash — a Viking poet who chronicled events in verse. Writing on distributed systems, Rust, and the craft of building.';
+  "SkaldByDash is Hardeep 'Dash' Shetty writing in public about the software he is learning to build, the bugs he caused, and what finally made a topic click.";
 
 const ORIGIN = Astro.site ?? new URL('https://skalddash.dev');
 
@@ -44,7 +44,7 @@ const canonical = new URL(
 );
 
 const pageTitle = isHome
-  ? `${SITE_NAME} — Distributed systems, Rust, and the craft of building`
+  ? `${SITE_NAME} — notes on building software and learning in public`
   : `${title} — ${SITE_NAME}`;
 const socialImage = new URL(image, ORIGIN);
 ---

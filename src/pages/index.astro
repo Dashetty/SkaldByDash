@@ -1,15 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import HeroBackground from '../components/HeroBackground';
-import { getCollection } from 'astro:content';
+import { formatDate, getPosts, getTags } from '../lib/posts';
 
-const allPosts = await getCollection('writing');
-const sortedPosts = allPosts.sort(
-  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
-);
-const recentPosts = sortedPosts.slice(0, 5);
-
-const allTags = [...new Set(allPosts.flatMap((p) => p.data.tags))].sort();
+const posts = await getPosts();
+const recentPosts = posts.slice(0, 5);
+const tags = getTags(posts);
 ---
 
 <Base title="Home" isHome={true}>
@@ -43,9 +39,13 @@ const allTags = [...new Set(allPosts.flatMap((p) => p.data.tags))].sort();
           </button>
         </li>
         {
-          allTags.map((tag) => (
+          tags.map(({ tag }) => (
             <li>
-              <button data-tag={tag} data-cuelume-press="droplet" class="tag-btn cursor-pointer select-none rounded-sm px-3 py-2 text-sm no-underline bg-gradient-2/10 text-gradient-6 hover:bg-gradient-2/20 active:scale-[0.96]">
+              <button
+                data-tag={tag}
+                data-cuelume-press="droplet"
+                class="tag-btn cursor-pointer select-none rounded-sm px-3 py-2 text-sm no-underline bg-gradient-2/10 text-gradient-6 hover:bg-gradient-2/20 active:scale-[0.96]"
+              >
                 {tag}
               </button>
             </li>
@@ -58,10 +58,7 @@ const allTags = [...new Set(allPosts.flatMap((p) => p.data.tags))].sort();
       {
         recentPosts.map((post, i) => (
           <li class="post-animate border-b border-gradient-2/10 pb-8 last:border-0" data-tags={post.data.tags.join(',')} style={`animation: fade-in 250ms var(--ease-out) ${900 + i * 60}ms both`}>
-            <a
-              href={`/writing/${post.id}`}
-              class="group block no-underline"
-            >
+            <a href={`/writing/${post.id}/`} class="group block no-underline">
               <h3 class="mb-1.5 text-xl font-heading font-semibold text-gradient-8 group-hover:text-gradient-1 transition-colors">
                 {post.data.title}
               </h3>
@@ -70,11 +67,7 @@ const allTags = [...new Set(allPosts.flatMap((p) => p.data.tags))].sort();
               </p>
               <div class="flex items-center gap-3 text-xs text-gradient-5">
                 <time datetime={post.data.pubDate.toISOString()}>
-                  {post.data.pubDate.toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'short',
-                    day: 'numeric',
-                  })}
+                  {formatDate(post.data.pubDate)}
                 </time>
                 <span aria-hidden="true" class="text-gradient-2/40">·</span>
                 <ul class="flex gap-2">
@@ -97,13 +90,15 @@ const allTags = [...new Set(allPosts.flatMap((p) => p.data.tags))].sort();
 
 <script>
   const filter = document.getElementById('tag-filter');
-  const posts = document.querySelectorAll('#post-list > li');
-  const buttons = filter?.querySelectorAll('.tag-btn');
+  const posts = Array.from(document.querySelectorAll<HTMLLIElement>('#post-list > li'));
+  const buttons = filter
+    ? Array.from(filter.querySelectorAll<HTMLButtonElement>('.tag-btn'))
+    : [];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const animMap = new Map();
+  const animMap = new Map<HTMLLIElement, Animation>();
 
-  function animateOut(post) {
+  function animateOut(post: HTMLLIElement) {
     animMap.get(post)?.cancel();
     post.style.display = '';
 
@@ -124,7 +119,7 @@ const allTags = [...new Set(allPosts.flatMap((p) => p.data.tags))].sort();
     };
   }
 
-  function animateIn(post) {
+  function animateIn(post: HTMLLIElement) {
     animMap.get(post)?.cancel();
     post.style.display = '';
     post.style.opacity = '0';
@@ -148,29 +143,32 @@ const allTags = [...new Set(allPosts.flatMap((p) => p.data.tags))].sort();
     };
   }
 
-  if (filter && buttons) {
-    filter.addEventListener('click', (e) => {
-      const btn = e.target.closest('.tag-btn');
+  if (filter) {
+    filter.addEventListener('click', (event) => {
+      const btn =
+        event.target instanceof Element
+          ? event.target.closest<HTMLButtonElement>('.tag-btn')
+          : null;
       if (!btn) return;
 
       const tag = btn.dataset.tag;
 
-      buttons.forEach((b) => {
-        b.classList.remove('bg-gradient-2/15', 'text-gradient-8');
-        b.classList.add('bg-gradient-2/10', 'text-gradient-6');
+      buttons.forEach((other) => {
+        other.classList.remove('bg-gradient-2/15', 'text-gradient-8');
+        other.classList.add('bg-gradient-2/10', 'text-gradient-6');
       });
       btn.classList.remove('bg-gradient-2/10', 'text-gradient-6');
       btn.classList.add('bg-gradient-2/15', 'text-gradient-8');
 
       posts.forEach((post) => {
-        const postTags = post.dataset.tags?.split(',') ?? [];
-        const shouldShow = tag === 'all' || postTags.includes(tag);
+        const postTags = (post.dataset.tags ?? '').split(',').filter(Boolean);
+        const shouldShow = tag === 'all' || (tag !== undefined && postTags.includes(tag));
         const isVisible = post.style.display !== 'none';
 
         if (shouldShow) {
           if (!isVisible) animateIn(post);
-        } else {
-          if (isVisible) animateOut(post);
+        } else if (isVisible) {
+          animateOut(post);
         }
       });
     });

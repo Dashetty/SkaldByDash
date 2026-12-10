@@ -1,24 +1,28 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { formatDate, getPosts, getTags, tagSlug } from '../../lib/posts';
 
 export async function getStaticPaths() {
-  const allPosts = await getCollection('writing');
-  const tags = [...new Set(allPosts.flatMap((p) => p.data.tags))];
-  return tags.map((tag) => ({ params: { tag }, props: { tag } }));
+  const posts = await getPosts();
+
+  // Routes are keyed by slug so a tag like "Distributed Systems" still gets a
+  // clean /tags/distributed-systems/ URL.
+  return getTags(posts).map(({ tag, slug }) => ({
+    params: { tag: slug },
+    props: {
+      tag,
+      posts: posts.filter((post) => post.data.tags.some((t) => tagSlug(t) === slug)),
+    },
+  }));
 }
 
-const { tag } = Astro.props;
-const allPosts = await getCollection('writing');
-const filteredPosts = allPosts
-  .filter((p) => p.data.tags.includes(tag))
-  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const { tag, posts } = Astro.props;
 ---
 
-<Base title={`${tag} — Tags`}>
+<Base title={tag} description={`Posts tagged “${tag}” on SkaldByDash.`}>
   <section class="mx-auto max-w-2xl px-6 py-12 pt-36 md:py-28">
     <a
-      href="/writing"
+      href="/writing/"
       class="mb-8 inline-flex items-center gap-2 px-1 py-1 text-sm no-underline text-gradient-5 transition hover:text-gradient-1 active:scale-[0.96]"
     >
       <svg
@@ -40,17 +44,14 @@ const filteredPosts = allPosts
       {tag}
     </h1>
     <p class="mb-10 text-sm text-gradient-5">
-      {filteredPosts.length} {filteredPosts.length === 1 ? 'post' : 'posts'}
+      {posts.length} {posts.length === 1 ? 'post' : 'posts'}
     </p>
 
     <ul class="space-y-0">
       {
-        filteredPosts.map((post) => (
+        posts.map((post) => (
           <li class="border-b border-gradient-2/10 py-8 first:pt-0 last:border-0">
-            <a
-              href={`/writing/${post.id}`}
-              class="group block no-underline"
-            >
+            <a href={`/writing/${post.id}/`} class="group block no-underline">
               <h2 class="mb-1.5 text-xl font-heading font-semibold text-gradient-8 group-hover:text-gradient-1 transition-colors">
                 {post.data.title}
               </h2>
@@ -59,11 +60,7 @@ const filteredPosts = allPosts
               </p>
               <div class="flex items-center gap-3 text-xs text-gradient-5">
                 <time datetime={post.data.pubDate.toISOString()}>
-                  {post.data.pubDate.toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'short',
-                    day: 'numeric',
-                  })}
+                  {formatDate(post.data.pubDate)}
                 </time>
               </div>
             </a>

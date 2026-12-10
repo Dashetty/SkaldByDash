@@ -1,14 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { formatDate, getPosts } from '../lib/posts';
 
-const allPosts = await getCollection('writing');
-const sortedPosts = allPosts.sort(
-  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
-);
+const posts = await getPosts();
 ---
 
-<Base title="Writing">
+<Base
+  title="Writing"
+  description="Every post on SkaldByDash — long-form technical writing on distributed systems, Rust, and the tools we build."
+>
   <section class="mx-auto max-w-2xl px-6 py-12 pt-36 md:py-28">
     <h1 class="mb-10 text-3xl font-heading font-semibold text-gradient-8 md:text-4xl">
       Writing
@@ -16,12 +16,9 @@ const sortedPosts = allPosts.sort(
 
     <ul class="space-y-0">
       {
-        sortedPosts.map((post) => (
+        posts.map((post) => (
           <li class="border-b border-gradient-2/10 py-8 first:pt-0 last:border-0">
-            <a
-              href={`/writing/${post.id}`}
-              class="group block no-underline"
-            >
+            <a href={`/writing/${post.id}/`} class="group block no-underline">
               <h2 class="mb-1.5 text-xl font-heading font-semibold text-gradient-8 group-hover:text-gradient-1 transition-colors">
                 {post.data.title}
               </h2>
@@ -30,21 +27,15 @@ const sortedPosts = allPosts.sort(
               </p>
               <div class="flex items-center gap-3 text-xs text-gradient-5">
                 <time datetime={post.data.pubDate.toISOString()}>
-                  {post.data.pubDate.toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'short',
-                    day: 'numeric',
-                  })}
+                  {formatDate(post.data.pubDate)}
                 </time>
                 <span aria-hidden="true" class="text-gradient-2/40">·</span>
                 <ul class="flex gap-2">
-                  {
-                    post.data.tags.map((tag) => (
-                      <li class="rounded-sm bg-gradient-2/10 px-2 py-0.5 text-gradient-6">
-                        {tag}
-                      </li>
-                    ))
-                  }
+                  {post.data.tags.map((tag) => (
+                    <li class="rounded-sm bg-gradient-2/10 px-2 py-0.5 text-gradient-6">
+                      {tag}
+                    </li>
+                  ))}
                 </ul>
               </div>
             </a>
@@ -52,5 +43,11 @@ const sortedPosts = allPosts.sort(
         ))
       }
     </ul>
+
+    {
+      posts.length === 0 && (
+        <p class="text-sm text-gradient-5">Nothing published yet — check back soon.</p>
+      )
+    }
   </section>
 </Base>

@@ -1,34 +1,27 @@
 ---
 import PostLayout from '../../layouts/PostLayout.astro';
-import { getCollection, render } from 'astro:content';
+import { getPosts } from '../../lib/posts';
+import { render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('writing');
+  const posts = await getPosts();
+
   return posts.map((post) => ({
     params: { slug: post.id },
-    props: { post },
+    props: { post, posts },
   }));
 }
 
-const { post } = Astro.props;
+const { post, posts } = Astro.props;
 const { Content } = await render(post);
 
-// Read time: strip MDX imports/exports, count words, divide by 200 wpm
-const cleanBody = post.body.replace(/^(import|export)\s.+$/gm, '');
-const wordCount = cleanBody.split(/\s+/).filter(Boolean).length;
-const readTime = Math.max(1, Math.ceil(wordCount / 200));
-
-// Next / Previous navigation
-const allPosts = await getCollection('writing');
-const sortedPosts = allPosts.sort(
-  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
-);
-const currentIndex = sortedPosts.findIndex((p) => p.id === post.id);
-const prevPost = currentIndex > 0 ? sortedPosts[currentIndex - 1] : null; // newer
-const nextPost =
-  currentIndex < sortedPosts.length - 1 ? sortedPosts[currentIndex + 1] : null; // older
+// `posts` is newest first: the neighbour before a post in the list is newer
+// than it, and the neighbour after is older.
+const index = posts.findIndex((entry) => entry.id === post.id);
+const prevPost = index > 0 ? posts[index - 1] : null;
+const nextPost = index < posts.length - 1 ? posts[index + 1] : null;
 ---
 
-<PostLayout post={post} readTime={readTime} prevPost={prevPost} nextPost={nextPost}>
+<PostLayout post={post} prevPost={prevPost} nextPost={nextPost}>
   <Content />
 </PostLayout>

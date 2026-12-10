@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://skalddash.dev/sitemap-index.xml

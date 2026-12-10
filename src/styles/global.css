@@ -60,6 +60,17 @@
   }
 }
 
+/* === SITE HEADER ===
+   Fixed bar. Invisible at rest on inner pages because it shares the page
+   colour, but opaque so body text never scrolls underneath the nav links. */
+.site-header {
+  background-color: transparent;
+}
+
+body:not(.home-page) .site-header {
+  background-color: var(--color-gradient-7);
+}
+
 /* === NAV LINK UNDERLINE === */
 .nav-link {
   position: relative;

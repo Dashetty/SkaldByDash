@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Not found" description="That page does not exist on SkaldByDash.">
+  <section class="mx-auto max-w-2xl px-6 py-12 pt-36 md:py-28">
+    <p class="mb-3 text-sm tabular-nums text-gradient-5">404</p>
+    <h1 class="mb-4 text-3xl font-heading font-semibold text-gradient-8 md:text-4xl">
+      This page was never written
+    </h1>
+    <p class="mb-10 text-sm leading-relaxed text-pretty text-gradient-5">
+      The link may be stale, or the post may still be a draft. Either way, there is
+      nothing here yet.
+    </p>
+
+    <ul class="flex flex-wrap gap-4 text-sm">
+      <li>
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 no-underline text-gradient-6 hover:text-gradient-1 transition-colors"
+        >
+          Home
+        </a>
+      </li>
+      <li>
+        <a
+          href="/writing/"
+          class="inline-flex items-center gap-2 no-underline text-gradient-6 hover:text-gradient-1 transition-colors"
+        >
+          Writing
+        </a>
+      </li>
+    </ul>
+  </section>
+</Base>

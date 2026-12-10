@@ -6,44 +6,116 @@ import '@fontsource/space-mono/400-italic.css';
 import '@fontsource/space-mono/700.css';
 import '@fontsource/space-mono/700-italic.css';
 
+const SITE_NAME = 'SkaldByDash';
+const TAGLINE = 'Technical writing on distributed systems, Rust, and the tools we build.';
+const DEFAULT_DESCRIPTION =
+  'SkaldByDash — a Viking poet who chronicled events in verse. Writing on distributed systems, Rust, and the craft of building.';
+
+const ORIGIN = Astro.site ?? new URL('https://skalddash.dev');
+
 export interface Props {
   title: string;
   description?: string;
   isHome?: boolean;
+  /** Social preview image, root-relative or absolute. Defaults to /og-default.jpg. */
+  image?: string;
+  /** `article` on post pages, `website` everywhere else. */
+  ogType?: 'website' | 'article';
+  publishedTime?: Date;
+  updatedTime?: Date;
 }
 
-const { title, description, isHome } = Astro.props;
+const {
+  title,
+  description = DEFAULT_DESCRIPTION,
+  isHome = false,
+  image = '/og-default.jpg',
+  ogType = 'website',
+  publishedTime,
+  updatedTime,
+} = Astro.props;
+
+// Sitemap and RSS both use trailing slashes; the canonical URL matches so the
+// same page never gets indexed under two paths.
+const pathname = Astro.url.pathname;
+const canonical = new URL(
+  pathname.endsWith('/') ? pathname : `${pathname}/`,
+  ORIGIN,
+);
+
+const pageTitle = isHome
+  ? `${SITE_NAME} — Distributed systems, Rust, and the craft of building`
+  : `${title} — ${SITE_NAME}`;
+const socialImage = new URL(image, ORIGIN);
 ---
 
 <!doctype html>
 <html lang="en" style="color-scheme: dark">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon_io/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon_io/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon_io/favicon-16x16.png" />
     <link rel="icon" href="/images/favicon_io/favicon.ico" />
     <link rel="manifest" href="/images/favicon_io/site.webmanifest" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title} — SkaldByDash</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+
+    <meta name="author" content="Hardeep Dilip Shetty" />
+    <meta name="theme-color" content="#2a1f0e" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={socialImage.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={TAGLINE} />
+    {
+      publishedTime && (
+        <meta property="article:published_time" content={publishedTime.toISOString()} />
+      )
+    }
+    {
+      updatedTime && (
+        <meta property="article:modified_time" content={updatedTime.toISOString()} />
+      )
+    }
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage.href} />
+
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={SITE_NAME}
+      href={new URL('/rss.xml', ORIGIN).href}
+    />
   </head>
-  <body class={isHome ? 'home-page' : ''}>
+  <body class:list={[{ 'home-page': isHome }]}>
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-sm focus:bg-gradient-7 focus:px-4 focus:py-2 focus:text-sm focus:text-gradient-8 focus:outline-none focus:ring-2 focus:ring-gradient-1">
       Skip to content
     </a>
-    <header class="fixed top-0 left-0 right-0 z-50 bg-transparent">
+    <header class="site-header fixed top-0 left-0 right-0 z-50">
       <nav class="mx-auto flex max-w-4xl items-center justify-center px-6 py-5">
         <ul class="flex items-center gap-10">
           <li>
             <a href="/" class="nav-link text-base no-underline text-gradient-8 transition hover:scale-[0.96] hover:brightness-125">Home</a>
           </li>
           <li>
-            <a href="/writing" class="nav-link text-base no-underline text-gradient-8 transition hover:scale-[0.96] hover:brightness-125">Writing</a>
+            <a href="/writing/" class="nav-link text-base no-underline text-gradient-8 transition hover:scale-[0.96] hover:brightness-125">Writing</a>
           </li>
           <li>
-            <a href="/about" class="nav-link text-base no-underline text-gradient-8 transition hover:scale-[0.96] hover:brightness-125">About</a>
+            <a href="/about/" class="nav-link text-base no-underline text-gradient-8 transition hover:scale-[0.96] hover:brightness-125">About</a>
           </li>
         </ul>
       </nav>

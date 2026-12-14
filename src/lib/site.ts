@@ -32,10 +32,12 @@ export const AUTHOR = {
  */
 export const LINKS: {
   github: string;
+  linkedin: string;
   resume: string | null;
   email: string;
 } = {
   github: "https://github.com/Dashetty",
+  linkedin: "https://www.linkedin.com/in/hardeep-dilip-shetty-aa5587396",
   resume: "/HARDEEP_DILIP_SHETTY_RESUME.pdf",
   email: "hardeep.d.shetty@gmail.com",
 };

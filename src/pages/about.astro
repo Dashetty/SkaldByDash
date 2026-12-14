@@ -1,6 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
-import { LINKS, MAILTO } from '../lib/site';
+import Base from "../layouts/Base.astro";
+import { LINKS, MAILTO } from "../lib/site";
 ---
 
 <Base
@@ -14,27 +14,28 @@ import { LINKS, MAILTO } from '../lib/site';
 
     <div class="space-y-4 text-base leading-relaxed text-pretty text-gradient-8">
       <p>
-        I'm Hardeep Dilip Shetty. Dash, for short. I'm early in my career, and this
-        blog is where I work things out in public.
+        I'm Hardeep Dilip Shetty. Dash, for short. I'm early in my career, and
+        this blog is where I work things out in public.
       </p>
       <p>
-        I write about the things I build, ideas I want to test, the mistakes I run
-        into along the way, and how I eventually solve them. If I can't explain a
-        concept or fix in plain words, I probably don't really understand it yet.
+        I write about the things I build, ideas I want to test, the mistakes I
+        run into along the way, and how I eventually solve them. If I can't
+        explain a concept or fix in plain words, I probably don't really
+        understand it yet.
       </p>
       <p>
-        There's no single subject here. I'm not trying to become the authority on one.
-        Whatever I'm working on goes in: today it's systems and Rust, next month it
-        could be Python, or data, or a compiler. I'd rather document what I'm
-        actually building than pick a niche and pretend.
+        There's no single subject here. I'm not trying to become the authority
+        on one. Whatever I'm working on goes in: today it's web tooling or
+        systems, next month it could be Python, data, or a compiler. I'd rather
+        document what I'm actually building than pick a niche and pretend.
       </p>
       <p>
-        The name comes from the skald, the Norse poet who kept the record of what
-        happened. Keeping an honest record is the part I'm practising.
+        The name comes from the skald, the Norse poet who kept the record of
+        what happened. Keeping an honest record is the part I'm practising.
       </p>
       <p class="text-gradient-5">
-        If something here is wrong, tell me. I'd rather be corrected in public than
-        stay confused in private.
+        If something here is wrong, tell me. I'd rather be corrected in public
+        than stay confused in private.
       </p>
     </div>
 
@@ -73,32 +74,30 @@ import { LINKS, MAILTO } from '../lib/site';
             {LINKS.email}
           </a>
         </li>
-        {
-          LINKS.resume && (
-            <li>
-              <a
-                href={LINKS.resume}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="group inline-flex items-center gap-1 no-underline text-gradient-6 hover:text-gradient-1 transition-colors"
+        {LINKS.resume && (
+          <li>
+            <a
+              href={LINKS.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group inline-flex items-center gap-1 no-underline text-gradient-6 hover:text-gradient-1 transition-colors"
+            >
+              Resume
+              <svg
+                class="nudge-external h-3 w-3"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
               >
-                Resume
-                <svg
-                  class="nudge-external h-3 w-3"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7M9 7h8v8" />
-                </svg>
-              </a>
-            </li>
-          )
-        }
+                <path d="M7 17 17 7M9 7h8v8" />
+              </svg>
+            </a>
+          </li>
+        )}
       </ul>
     </div>
   </section>

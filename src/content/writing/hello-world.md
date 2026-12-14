@@ -1,10 +1,9 @@
 ---
 title: Hello, World
 description: Why this blog exists, and what I'll be writing about while I figure it out.
-pubDate: 2026-07-21
+pubDate: 2026-12-14
 tags:
-  - meta
-  - writing
+  - Milestones
 featured: true
 ---
 
@@ -16,10 +15,10 @@ it yet, and that's usually where a post starts.
 
 ### What to expect
 
-Whatever I'm working on. Lately that's been distributed systems and Rust. It
-will probably be Python, data, and a compiler or two before the year is out. I'm
-not going to pretend the list is fixed, and I'm not going to pick a niche to look
-focused.
+Whatever I'm building or trying to figure out. Projects I'm working on, ideas
+worth testing, bugs that cost me an afternoon, and whatever catches my curiosity.
+I'm not going to pretend the list is fixed, and I'm not going to pick a niche to
+look focused.
 
 The posts will be uneven. Some will be long explanations of a single idea that
 took me a week to get. Some will be three paragraphs about a bug that cost me an

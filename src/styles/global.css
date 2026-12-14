@@ -109,74 +109,6 @@ body.home-page .site-nav.is-scrolled {
   transition: transform 0.12s var(--ease-ui), background-color 0.2s var(--ease-ui), color 0.2s var(--ease-ui);
 }
 
-/* === HERO PURE-CSS MESH GRADIENT (0ms paint, GPU composited) === */
-.hero-mesh {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background-color: var(--color-gradient-7);
-}
-
-.hero-blob {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(70px);
-  opacity: 0.75;
-  will-change: transform;
-  pointer-events: none;
-}
-
-.hero-blob-1 {
-  width: 68vmax;
-  height: 68vmax;
-  top: -28vmax;
-  left: -14vmax;
-  background: radial-gradient(circle at 40% 40%, #DFB569 0%, #C5AB5A 45%, transparent 72%);
-  animation: hero-drift-1 20s ease-in-out infinite alternate;
-}
-
-.hero-blob-2 {
-  width: 62vmax;
-  height: 62vmax;
-  top: -12vmax;
-  right: -18vmax;
-  background: radial-gradient(circle at 60% 45%, #CDD17F 0%, #9CBA5B 42%, transparent 72%);
-  animation: hero-drift-2 24s ease-in-out infinite alternate;
-}
-
-.hero-blob-3 {
-  width: 58vmax;
-  height: 58vmax;
-  bottom: -24vmax;
-  left: 18%;
-  background: radial-gradient(circle at 50% 50%, #B98341 0%, #C5AB5A 40%, transparent 72%);
-  animation: hero-drift-3 18s ease-in-out infinite alternate;
-}
-
-@keyframes hero-drift-1 {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(6%, 8%, 0) scale(1.08); }
-}
-
-@keyframes hero-drift-2 {
-  0% { transform: translate3d(0, 0, 0) scale(1.04); }
-  100% { transform: translate3d(-7%, 6%, 0) scale(0.96); }
-}
-
-@keyframes hero-drift-3 {
-  0% { transform: translate3d(0, 0, 0) scale(0.98); }
-  100% { transform: translate3d(5%, -6%, 0) scale(1.07); }
-}
-
-.hero-grain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.07;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 /* === DIRECTIONAL ARROW NUDGES === */
 .nudge-left,
 .nudge-right,
@@ -253,6 +185,25 @@ body.home-page .site-nav.is-scrolled {
 }
 
 @supports (animation-timeline: scroll()) {
+  .hero-media {
+    will-change: transform, opacity;
+    transform-origin: center 70%;
+    animation: hero-recede linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px 460px;
+  }
+
+  @keyframes hero-recede {
+    from {
+      transform: scale(1);
+      opacity: 1;
+    }
+    to {
+      transform: scale(1.04);
+      opacity: 0.45;
+    }
+  }
+
   .hero-scroll-cue {
     animation: scroll-cue-fade ease-out both;
     animation-timeline: scroll(root block);
@@ -331,7 +282,7 @@ body.home-page .site-nav.is-scrolled {
   .sheet-enter {
     animation: fade-in 300ms ease 0ms both !important;
   }
-  .hero-blob {
+  .hero-media {
     animation: none !important;
   }
   ::view-transition-group(nav-active-pill) {

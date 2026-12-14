@@ -1,5 +1,7 @@
 ---
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import heroImage from '../assets/hero-inkdrum.png';
 import { formatDate, getPosts, getTags, readingTime } from '../lib/posts';
 
 const posts = await getPosts();
@@ -8,29 +10,39 @@ const tags = getTags(recentPosts);
 ---
 
 <Base title="Home" isHome={true}>
-  <section class="sticky top-0 z-0 flex h-[74svh] min-h-[460px] max-h-[680px] flex-col justify-center overflow-hidden pt-16">
-    <div class="hero-mesh" aria-hidden="true">
-      <div class="hero-blob hero-blob-1"></div>
-      <div class="hero-blob hero-blob-2"></div>
-      <div class="hero-blob hero-blob-3"></div>
-      <div class="hero-grain"></div>
+  <section class="sticky top-0 z-0 flex h-[82svh] min-h-[540px] max-h-[780px] flex-col justify-start overflow-hidden bg-gradient-7 pt-28 md:pt-36">
+    <div class="hero-media pointer-events-none absolute inset-0" aria-hidden="true">
+      <Picture
+        src={heroImage}
+        alt=""
+        formats={['avif', 'webp']}
+        widths={[800, 1400, 2000]}
+        sizes="100vw"
+        quality={78}
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        pictureAttributes={{ class: 'block h-full w-full' }}
+        class="h-full w-full object-cover object-[56%_74%]"
+      />
     </div>
 
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-gradient-7/65 via-gradient-7/35 to-gradient-7/95" />
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-gradient-7/55 via-gradient-7/15 via-45% to-transparent" />
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-b from-transparent via-gradient-7/65 to-gradient-7" />
 
     <div class="relative z-10 mx-auto w-full max-w-2xl px-6">
       <div class="hero-text-group">
-        <h1 class="mb-4 text-4xl font-heading font-semibold text-gradient-8 text-balance md:text-5xl" style="animation: rise-in 400ms var(--ease-out) 0ms both">
+        <h1 class="mb-4 text-4xl font-heading font-semibold text-gradient-8 text-balance [text-shadow:0_2px_24px_oklch(0.14_0.02_75/0.65)] md:text-5xl" style="animation: rise-in 400ms var(--ease-out) 0ms both">
           SkaldByDash
         </h1>
-        <p class="text-base italic text-gradient-8/80 text-balance" style="animation: rise-in 400ms var(--ease-out) 80ms both">
+        <p class="text-base italic text-gradient-8/90 text-balance [text-shadow:0_2px_20px_oklch(0.14_0.02_75/0.75)]" style="animation: rise-in 400ms var(--ease-out) 80ms both">
           Skald  /skôld/ — n. A Viking poet who chronicled events in verse.
         </p>
       </div>
     </div>
 
     <div
-      class="hero-scroll-cue pointer-events-none absolute inset-x-0 bottom-7 z-10 flex flex-col items-center gap-1.5 text-xs tracking-wider uppercase text-gradient-8/60"
+      class="hero-scroll-cue pointer-events-none absolute inset-x-0 bottom-16 z-10 flex flex-col items-center gap-1.5 text-xs tracking-wider uppercase text-gradient-8/70 [text-shadow:0_1px_12px_oklch(0.14_0.02_75/0.8)]"
       aria-hidden="true"
     >
       <span>Recent writing</span>
@@ -52,7 +64,7 @@ const tags = getTags(recentPosts);
 
   <section
     id="recent-writing"
-    class="relative z-10 rounded-t-3xl border-t border-gradient-2/15 bg-gradient-7 shadow-[0_-24px_60px_oklch(0.12_0.02_75/0.7)]"
+    class="relative z-10 -mt-12 rounded-t-3xl border-t border-gradient-2/12 bg-gradient-7 shadow-[0_-32px_70px_oklch(0.14_0.02_75/0.85)]"
   >
     <div
       class="sheet-enter mx-auto max-w-2xl px-6 pt-12 pb-20 md:pt-16 md:pb-24"

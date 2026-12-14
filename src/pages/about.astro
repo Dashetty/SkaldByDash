@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import { LINKS, MAILTO } from '../lib/site';
 ---
 
 <Base
   title="About"
-  description="Hardeep 'Dash' Shetty is early in his career and writes to find out what he actually understands: what he is learning, what he got wrong, and what made it click."
+  description="Hardeep 'Dash' Shetty is early in his career and writes about what he builds, the ideas he explores, the mistakes he makes, and how he solves them."
 >
   <section class="mx-auto max-w-2xl px-6 py-12 pt-36 md:py-28">
     <h1 class="mb-8 text-3xl font-heading font-semibold text-gradient-8 md:text-4xl">
@@ -14,28 +15,91 @@ import Base from '../layouts/Base.astro';
     <div class="space-y-4 text-base leading-relaxed text-pretty text-gradient-8">
       <p>
         I'm Hardeep Dilip Shetty. Dash, for short. I'm early in my career, and this
-        blog is where I work things out.
+        blog is where I work things out in public.
       </p>
       <p>
-        I write to find out what I actually understand. If I can't explain something
-        in plain words, I probably don't have it yet. So most posts are one topic, at
-        whatever depth I can honestly manage, written the way I'd explain it to a
-        friend who asked.
+        I write about the things I build, ideas I want to test, the mistakes I run
+        into along the way, and how I eventually solve them. If I can't explain a
+        concept or fix in plain words, I probably don't really understand it yet.
       </p>
       <p>
         There's no single subject here. I'm not trying to become the authority on one.
         Whatever I'm working on goes in: today it's systems and Rust, next month it
-        could be Python, or data, or a compiler. I'd rather write about what I'm
-        actually doing than pick a niche and pretend.
+        could be Python, or data, or a compiler. I'd rather document what I'm
+        actually building than pick a niche and pretend.
       </p>
       <p>
         The name comes from the skald, the Norse poet who kept the record of what
-        happened. Keeping the record is the part I'm practising.
+        happened. Keeping an honest record is the part I'm practising.
       </p>
       <p class="text-gradient-5">
         If something here is wrong, tell me. I'd rather be corrected in public than
         stay confused in private.
       </p>
+    </div>
+
+    <div class="mt-12 border-t border-gradient-2/10 pt-8">
+      <h2 class="mb-4 text-lg font-heading font-semibold text-gradient-8">
+        Elsewhere
+      </h2>
+      <ul class="flex flex-wrap gap-6 text-sm">
+        <li>
+          <a
+            href={LINKS.github}
+            target="_blank"
+            rel="noopener noreferrer me"
+            class="inline-flex items-center gap-1 no-underline text-gradient-6 hover:text-gradient-1 transition-colors"
+          >
+            GitHub
+            <svg
+              class="h-3 w-3"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a
+            href={MAILTO}
+            class="inline-flex items-center gap-1 no-underline text-gradient-6 hover:text-gradient-1 transition-colors"
+          >
+            {LINKS.email}
+          </a>
+        </li>
+        {
+          LINKS.resume && (
+            <li>
+              <a
+                href={LINKS.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 no-underline text-gradient-6 hover:text-gradient-1 transition-colors"
+              >
+                Resume
+                <svg
+                  class="h-3 w-3"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </a>
+            </li>
+          )
+        }
+      </ul>
     </div>
   </section>
 </Base>

@@ -2,6 +2,12 @@
 import Base from './Base.astro';
 import type { CollectionEntry } from 'astro:content';
 import { formatDate, readingTime, tagSlug } from '../lib/posts';
+import {
+  buildBlogPostingJsonLd,
+  ogImagePath,
+  serializeJsonLd,
+} from '../lib/seo';
+import { AUTHOR, LINKS, MAILTO } from '../lib/site';
 
 export interface Props {
   post: CollectionEntry<'writing'>;
@@ -12,14 +18,19 @@ export interface Props {
 const { post, prevPost, nextPost } = Astro.props;
 const { title, description, pubDate, updatedDate, tags } = post.data;
 const readTime = readingTime(post.body);
+
+const jsonLd = serializeJsonLd(buildBlogPostingJsonLd({ post, site: Astro.site }));
 ---
 
 <Base
   title={title}
   description={description}
   ogType="article"
+  image={ogImagePath(post)}
   publishedTime={pubDate}
   updatedTime={updatedDate}
+  articleTags={tags}
+  jsonLd={jsonLd}
 >
   <article class="mx-auto max-w-3xl px-6 py-12 pt-36 md:py-28">
     <a
@@ -85,6 +96,79 @@ const readTime = readingTime(post.body);
     <div class="prose-custom">
       <slot />
     </div>
+
+    <aside
+      aria-label="About the author"
+      class="mt-16 flex flex-col gap-5 border-t border-gradient-2/10 pt-8 sm:flex-row sm:items-start sm:justify-between"
+    >
+      <div class="min-w-0">
+        <p class="font-heading text-base font-semibold text-gradient-8">
+          {AUTHOR.name}
+        </p>
+        <p class="mt-1.5 max-w-md text-sm leading-relaxed text-pretty text-gradient-5">
+          {AUTHOR.bio}
+        </p>
+      </div>
+
+      <ul class="flex shrink-0 gap-5 text-sm">
+        <li>
+          <a
+            href={LINKS.github}
+            target="_blank"
+            rel="noopener noreferrer me"
+            class="inline-flex items-center gap-1 no-underline text-gradient-6 transition-colors hover:text-gradient-1"
+          >
+            GitHub
+            <svg
+              class="h-3 w-3"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
+          </a>
+        </li>
+        {
+          LINKS.resume && (
+            <li>
+              <a
+                href={LINKS.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 no-underline text-gradient-6 transition-colors hover:text-gradient-1"
+              >
+                Resume
+                <svg
+                  class="h-3 w-3"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </a>
+            </li>
+          )
+        }
+        <li>
+          <a
+            href={MAILTO}
+            class="inline-flex items-center gap-1 no-underline text-gradient-6 transition-colors hover:text-gradient-1"
+          >
+            Email
+          </a>
+        </li>
+      </ul>
+    </aside>
 
     {
       (prevPost || nextPost) && (
@@ -196,6 +280,11 @@ const readTime = readingTime(post.body);
     color: var(--color-gradient-6);
   }
 
+  .prose-custom strong {
+    font-weight: 700;
+    color: var(--color-gradient-8);
+  }
+
   .prose-custom blockquote {
     border-left: 3px solid var(--color-gradient-1);
     padding-left: 1em;
@@ -203,6 +292,10 @@ const readTime = readingTime(post.body);
     margin-right: 0;
     font-style: italic;
     color: var(--color-gradient-5);
+  }
+
+  .prose-custom blockquote p:last-child {
+    margin-bottom: 0;
   }
 
   .prose-custom code:not(pre code) {
@@ -254,8 +347,44 @@ const readTime = readingTime(post.body);
     margin-bottom: 1.25em;
   }
 
+  .prose-custom ul {
+    list-style-type: disc;
+  }
+
+  .prose-custom ol {
+    list-style-type: decimal;
+  }
+
+  .prose-custom ul ul,
+  .prose-custom ol ol,
+  .prose-custom ul ol,
+  .prose-custom ol ul {
+    margin-top: 0.25em;
+    margin-bottom: 0.25em;
+  }
+
   .prose-custom li {
     margin-bottom: 0.25em;
+  }
+
+  .prose-custom table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5em 0;
+    font-size: 0.9375rem;
+  }
+
+  .prose-custom th,
+  .prose-custom td {
+    border-bottom: 1px solid oklch(0.704 0.074 80 / 0.2);
+    padding: 0.625em 0.75em;
+    text-align: left;
+  }
+
+  .prose-custom th {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--color-gradient-8);
   }
 
   .prose-custom hr {

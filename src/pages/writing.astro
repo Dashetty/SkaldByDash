@@ -1,46 +1,59 @@
 ---
 import Base from '../layouts/Base.astro';
-import { formatDate, getPosts } from '../lib/posts';
+import { formatDate, getPosts, readingTime } from '../lib/posts';
 
 const posts = await getPosts();
 ---
 
 <Base
   title="Writing"
-  description="Every post on SkaldByDash — long-form technical writing on distributed systems, Rust, and the tools we build."
+  description="Every post on SkaldByDash — notes on what I build, ideas I explore, mistakes I make, and how I solve them."
 >
   <section class="mx-auto max-w-2xl px-6 py-12 pt-36 md:py-28">
-    <h1 class="mb-10 text-3xl font-heading font-semibold text-gradient-8 md:text-4xl">
-      Writing
-    </h1>
+    <div class="mb-10 flex items-baseline justify-between gap-4">
+      <h1 class="text-3xl font-heading font-semibold text-gradient-8 md:text-4xl">
+        Writing
+      </h1>
+      <a
+        href="/tags/"
+        class="text-sm no-underline text-gradient-5 hover:text-gradient-1 transition-colors"
+      >
+        Browse by tag →
+      </a>
+    </div>
 
     <ul class="space-y-0">
       {
-        posts.map((post) => (
-          <li class="border-b border-gradient-2/10 py-8 first:pt-0 last:border-0">
-            <a href={`/writing/${post.id}/`} class="group block no-underline">
-              <h2 class="mb-1.5 text-xl font-heading font-semibold text-gradient-8 group-hover:text-gradient-1 transition-colors">
-                {post.data.title}
-              </h2>
-              <p class="mb-2 text-sm leading-relaxed text-pretty text-gradient-5">
-                {post.data.description}
-              </p>
-              <div class="flex items-center gap-3 text-xs text-gradient-5">
-                <time datetime={post.data.pubDate.toISOString()}>
-                  {formatDate(post.data.pubDate)}
-                </time>
-                <span aria-hidden="true" class="text-gradient-2/40">·</span>
-                <ul class="flex gap-2">
-                  {post.data.tags.map((tag) => (
-                    <li class="rounded-sm bg-gradient-2/10 px-2 py-0.5 text-gradient-6">
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </a>
-          </li>
-        ))
+        posts.map((post) => {
+          const readTime = readingTime(post.body);
+          return (
+            <li class="border-b border-gradient-2/10 py-8 first:pt-0 last:border-0">
+              <a href={`/writing/${post.id}/`} class="group block no-underline">
+                <h2 class="mb-1.5 text-xl font-heading font-semibold text-gradient-8 group-hover:text-gradient-1 transition-colors">
+                  {post.data.title}
+                </h2>
+                <p class="mb-2 text-sm leading-relaxed text-pretty text-gradient-5">
+                  {post.data.description}
+                </p>
+                <div class="flex flex-wrap items-center gap-3 text-xs text-gradient-5">
+                  <time datetime={post.data.pubDate.toISOString()}>
+                    {formatDate(post.data.pubDate)}
+                  </time>
+                  <span aria-hidden="true" class="text-gradient-2/40">·</span>
+                  <span>{readTime} min read</span>
+                  <span aria-hidden="true" class="text-gradient-2/40">·</span>
+                  <ul class="flex flex-wrap gap-2">
+                    {post.data.tags.map((tag) => (
+                      <li class="rounded-sm bg-gradient-2/10 px-2 py-0.5 text-gradient-6">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </a>
+            </li>
+          );
+        })
       }
     </ul>
 

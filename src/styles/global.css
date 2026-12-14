@@ -65,10 +65,18 @@
    colour, but opaque so body text never scrolls underneath the nav links. */
 .site-header {
   background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 250ms var(--ease-ui), border-color 250ms var(--ease-ui), backdrop-filter 250ms var(--ease-ui);
 }
 
 body:not(.home-page) .site-header {
   background-color: var(--color-gradient-7);
+}
+
+body.home-page .site-header.is-scrolled {
+  background-color: oklch(0.248 0.033 77 / 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid oklch(0.704 0.074 80 / 0.12);
 }
 
 /* === NAV LINK UNDERLINE === */
@@ -90,14 +98,22 @@ body:not(.home-page) .site-header {
   transition: transform 0.3s var(--ease-ui);
 }
 
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
 /* === TAG HOVER SCALE === */
 .tag-btn {
   transition: transform 0.12s var(--ease-ui), background-color 0.2s var(--ease-ui), color 0.2s var(--ease-ui);
 }
 
-/* === HOME PAGE: hide golden underline (invisible against shader) === */
+/* === HOME PAGE: hide golden underline over shader, reveal when scrolled === */
 .home-page .nav-link::after {
   display: none;
+}
+
+body.home-page .site-header.is-scrolled .nav-link::after {
+  display: block;
 }
 
 @media (hover: hover) and (pointer: fine) {

@@ -5,17 +5,9 @@ import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 
 // Canonical URLs, Open Graph images, the sitemap and the RSS feed all need an
-// absolute origin. Set SITE_URL once the domain exists; until then the
-// placeholder keeps builds working but will make every canonical URL wrong.
-const PLACEHOLDER_SITE = 'https://skalddash.dev';
-const site = process.env.SITE_URL ?? PLACEHOLDER_SITE;
-
-if (!process.env.SITE_URL) {
-  console.warn(
-    `[astro.config] SITE_URL is not set, falling back to ${PLACEHOLDER_SITE}.\n` +
-      '              Canonical URLs, og:image and the sitemap will point there.',
-  );
-}
+// absolute origin. Set SITE_URL to override if a custom domain is added later.
+const DEFAULT_SITE = 'https://skaldbydash.pages.dev';
+const site = process.env.SITE_URL ?? DEFAULT_SITE;
 
 export default defineConfig({
   site,

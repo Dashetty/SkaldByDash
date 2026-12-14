@@ -6,6 +6,9 @@ dist/
 *.local
 future-plan.md
 
+# Local session notes
+SESSION_CONTEXT.md
+
 # Local env; .env.example is committed as documentation
 .env
 .env.*

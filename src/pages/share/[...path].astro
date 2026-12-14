@@ -1,0 +1,164 @@
+---
+import Base from '../../layouts/Base.astro';
+import { readingTime, getPosts } from '../../lib/posts';
+import { absoluteUrl, ogImagePath, postPath } from '../../lib/seo';
+import { SHARE_UTM, withShareUtm } from '../../lib/site';
+
+// Returning no paths drops the route from production builds entirely. A page
+// that *renders* a 404 would still be written to dist/, and a static host
+// serves every emitted file with a 200.
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return [{ params: { path: undefined } }];
+}
+
+const posts = await getPosts();
+
+const kit = posts.map((post) => {
+  const canonical = absoluteUrl(postPath(post), Astro.site);
+  const hashtags = post.data.tags
+    .map((tag) => `#${tag.replace(/[^a-z0-9]/gi, '')}`)
+    .join(' ');
+
+  // The post body carries no link on purpose: LinkedIn suppresses reach on
+  // posts with outbound links, so the link goes in the first comment instead.
+  const draft = [post.data.title, '', post.data.description, '', hashtags]
+    .join('\n')
+    .trim();
+
+  return {
+    id: post.id,
+    title: post.data.title,
+    minutes: readingTime(post.body),
+    image: ogImagePath(post),
+    canonical,
+    commentLink: withShareUtm(canonical),
+    draft,
+  };
+});
+---
+
+<Base title="Share kit" description="Local LinkedIn sharing helper." noindex>
+  <section class="mx-auto max-w-4xl px-6 py-12 pt-36 md:py-28">
+    <p class="mb-3 text-xs uppercase tracking-widest text-gradient-1">
+      Dev only · {posts.length} {posts.length === 1 ? 'post' : 'posts'}
+    </p>
+    <h1 class="mb-4 text-3xl font-heading font-semibold text-gradient-8 md:text-4xl">
+      LinkedIn share kit
+    </h1>
+    <p class="mb-12 max-w-2xl text-sm leading-relaxed text-pretty text-gradient-5">
+      Not generated in production builds. The card PNG is the exact file served
+      at <code class="text-gradient-6">og:image</code>. Post the draft as a plain
+      update, then paste the comment link in the first comment so the post keeps
+      its reach.
+      <span class="text-gradient-6">
+        ({SHARE_UTM.source} / {SHARE_UTM.medium})
+      </span>
+    </p>
+
+    <ul class="space-y-14">
+      {
+        kit.map((item) => (
+          <li class="border-t border-gradient-2/10 pt-8">
+            <div class="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+              <h2 class="text-xl font-heading font-semibold text-gradient-8">
+                {item.title}
+              </h2>
+              <span class="text-xs text-gradient-5">{item.minutes} min read</span>
+            </div>
+
+            <div class="grid gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+              <div>
+                <a
+                  href={item.image}
+                  download={`${item.id}.png`}
+                  class="block overflow-hidden rounded-sm border border-gradient-2/20 no-underline transition hover:border-gradient-1"
+                  title="Download PNG"
+                >
+                  <img
+                    src={item.image}
+                    alt={`Social card for ${item.title}`}
+                    width="1200"
+                    height="630"
+                    class="block h-auto w-full"
+                  />
+                </a>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <a
+                    href={item.image}
+                    download={`${item.id}.png`}
+                    class="inline-flex items-center gap-2 rounded-sm bg-gradient-2/15 px-3 py-2 text-xs no-underline text-gradient-8 transition-colors hover:bg-gradient-2/25"
+                  >
+                    Download PNG
+                  </a>
+                  <a
+                    href={item.image}
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center gap-2 rounded-sm bg-gradient-2/10 px-3 py-2 text-xs no-underline text-gradient-6 transition-colors hover:bg-gradient-2/20"
+                  >
+                    Open full size
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex min-w-0 flex-col">
+                <p class="mb-2 text-xs uppercase tracking-widest text-gradient-5">
+                  Post draft
+                </p>
+                <pre class="mb-3 flex-1 whitespace-pre-wrap break-words rounded-sm bg-gradient-2/5 p-4 font-body text-sm leading-relaxed text-gradient-8 [font-family:var(--font-body)]">{item.draft}</pre>
+                <div class="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    data-copy={item.draft}
+                    data-label="Copy Post Text"
+                    class="cursor-pointer rounded-sm bg-gradient-2/15 px-3 py-2 text-xs text-gradient-8 transition-colors hover:bg-gradient-2/25 active:scale-[0.97]"
+                  >
+                    Copy Post Text
+                  </button>
+                  <button
+                    type="button"
+                    data-copy={item.commentLink}
+                    data-label="Copy Comment Link"
+                    class="cursor-pointer rounded-sm bg-gradient-2/10 px-3 py-2 text-xs text-gradient-6 transition-colors hover:bg-gradient-2/20 active:scale-[0.97]"
+                  >
+                    Copy Comment Link
+                  </button>
+                  <a
+                    href={item.canonical}
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center rounded-sm px-3 py-2 text-xs no-underline text-gradient-5 transition-colors hover:text-gradient-1"
+                  >
+                    Open post ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<script>
+  const reset = (button: HTMLButtonElement) => {
+    button.textContent = button.dataset.label ?? 'Copy';
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const text = button.dataset.copy ?? '';
+
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Copy failed';
+      }
+
+      window.setTimeout(() => reset(button), 1400);
+    });
+  });
+</script>

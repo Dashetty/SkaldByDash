@@ -1,13 +1,13 @@
 import rss from '@astrojs/rss';
 import { getPosts } from '../lib/posts';
+import { SITE } from '../lib/site';
 
 export async function GET(context) {
   const posts = await getPosts();
 
   return rss({
-    title: 'SkaldByDash',
-    description:
-      "Dash writing in public about the software he is learning to build, and what made it click.",
+    title: SITE.name,
+    description: SITE.description,
     site: context.site,
     // Newest first, matching every listing page on the site.
     items: posts.map((post) => ({

@@ -189,3 +189,31 @@ Single-context layout — `CONTEXT.md` + `docs/adr/` at the repo root. See `docs
 - Site repositioned from "distributed systems + Rust" to learning in public: broader About page, new `DEFAULT_DESCRIPTION`, RSS description, home `<title>`
 - `hello-world.md` and `why-rust-distributed-systems.mdx` rewritten. Removed a fabricated Rust Book quote and corrected the project list (Redpanda is C++, not Rust)
 - Fonts unchanged: Lora (headings) + Space Mono (body), both self-hosted via `@fontsource`
+
+### July 28, 2026 — Social Cards, Structured Data, Share Kit
+
+### 26. Build-Time OG Cards
+- `src/pages/og/[...slug].png.ts` renders a 1200×630 PNG per published post via satori + `@resvg/resvg-js`, both devDependencies
+- Fonts read straight out of `@fontsource` with `createRequire().resolve()`, no network at build time. Uses `.woff` because satori cannot parse `.woff2` — hence `@fontsource/lora` (static 600) as a devDependency next to the variable package the site renders with
+- `satori` sizes content-box by default: without `boxSizing: 'border-box'` the padding pushes the footer off the canvas. Found by inspecting pixels, not by eye
+- Tags are uppercased in JS rather than with `text-transform`, which satori does not guarantee
+- Drafts never get a card: the route builds from `getPosts()`
+
+### 27. Palette Shared With Image Rendering
+- `src/lib/theme.ts` converts the CSS OKLCH tokens to hex for satori/resvg. Single source, no retyped hex values
+- Contrast on the card: title 11.2:1, brand 7.3:1, tags 6.1:1, metadata 5.0:1 against gradient-7
+
+### 28. Structured Metadata
+- Post pages set `og:image`/`twitter:image` to their generated card, `og:type=article`, `article:published_time`, `article:modified_time` (when `updatedDate` exists) and one `article:tag` per tag
+- `src/lib/seo.ts` owns canonical paths, card paths, and the `BlogPosting` JSON-LD; `<` is escaped so a title containing `</script>` cannot break the page
+- JSON-LD renders in `<head>` via a `jsonLd` prop on `Base.astro`, `is:inline` so it is never touched by the bundler
+- Non-post pages keep `og-default.jpg`
+
+### 29. Recruiter Author Bar
+- Sits under every post, above prev/next: name, one-line bio, GitHub / Resume / Email
+- All links and the bio come from `src/lib/site.ts` and nowhere else
+
+### 30. Dev-Only LinkedIn Share Kit
+- `/share` shows each post's card with a download button, a link-free post draft, and a first-comment URL carrying `?utm_source=linkedin&utm_medium=social`
+- Implemented as `src/pages/share/[...path].astro` returning no `getStaticPaths` outside dev. A page that *renders* a 404 still lands in `dist/` and a static host serves every emitted file with a 200, so rendering a 404 is not the same as excluding it
+- `Base.astro` gained a `noindex` prop for it

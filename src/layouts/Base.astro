@@ -307,6 +307,11 @@ const socialImage = new URL(image, ORIGIN);
             </li>
           )}
         </ul>
+        <p
+          id="view-counter"
+          class="hidden text-xs tabular-nums text-gradient-5/75"
+          aria-live="polite"
+        ></p>
         <p class="text-center">
           © {new Date().getFullYear()} {SITE.name}. All rights reserved.
         </p>
@@ -319,6 +324,15 @@ const socialImage = new URL(image, ORIGIN);
   import { bind } from "cuelume";
 
   let heroObserver: IntersectionObserver | null = null;
+  let cachedViews: number | null = null;
+  let viewRequestInFlight = false;
+
+  function renderViews(count: number) {
+    const el = document.getElementById("view-counter");
+    if (!el) return;
+    el.textContent = `${count.toLocaleString("en-US")} ${count === 1 ? "view" : "views"}`;
+    el.classList.remove("hidden");
+  }
 
   document.addEventListener("astro:page-load", () => {
     bind();
@@ -344,5 +358,36 @@ const socialImage = new URL(image, ORIGIN);
       );
       heroObserver.observe(sentinel);
     }
+
+    if (cachedViews !== null) {
+      renderViews(cachedViews);
+      return;
+    }
+
+    const host = window.location.hostname;
+    if (host === "localhost" || host === "127.0.0.1" || viewRequestInFlight) {
+      return;
+    }
+
+    viewRequestInFlight = true;
+    const viewed = window.sessionStorage.getItem("skald_viewed") === "1";
+
+    fetch("/api/views", { method: viewed ? "GET" : "POST" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { views?: unknown } | null) => {
+        if (!viewed) {
+          window.sessionStorage.setItem("skald_viewed", "1");
+        }
+        if (data && typeof data.views === "number") {
+          cachedViews = data.views;
+          renderViews(data.views);
+        }
+      })
+      .catch(() => {
+        // Leave counter hidden if offline or /api/views is unavailable.
+      })
+      .finally(() => {
+        viewRequestInFlight = false;
+      });
   });
 </script>

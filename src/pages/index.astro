@@ -1,8 +1,8 @@
 ---
-import { Picture } from 'astro:assets';
-import Base from '../layouts/Base.astro';
-import heroImage from '../assets/hero-inkdrum.png';
-import { formatDate, getPosts, getTags, readingTime } from '../lib/posts';
+import { Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import heroImage from "../assets/hero-inkdrum.png";
+import { formatDate, getPosts, getTags, readingTime } from "../lib/posts";
 
 const posts = await getPosts();
 const recentPosts = posts.slice(0, 5);
@@ -11,18 +11,21 @@ const tags = getTags(recentPosts);
 
 <Base title="Home" isHome={true}>
   <section class="sticky top-0 z-0 flex h-[82svh] min-h-[540px] max-h-[780px] flex-col justify-start overflow-hidden bg-gradient-7 pt-28 md:pt-36">
-    <div class="hero-media pointer-events-none absolute inset-0" aria-hidden="true">
+    <div
+      class="hero-media pointer-events-none absolute inset-0"
+      aria-hidden="true"
+    >
       <Picture
         src={heroImage}
         alt=""
-        formats={['avif', 'webp']}
+        formats={["avif", "webp"]}
         widths={[800, 1400, 2000]}
         sizes="100vw"
         quality={78}
         loading="eager"
         decoding="sync"
         fetchpriority="high"
-        pictureAttributes={{ class: 'block h-full w-full' }}
+        pictureAttributes={{ class: "block h-full w-full" }}
         class="h-full w-full object-cover object-[56%_74%]"
       />
     </div>
@@ -32,31 +35,19 @@ const tags = getTags(recentPosts);
 
     <div class="relative z-10 mx-auto w-full max-w-2xl px-6">
       <div class="hero-text-group">
-        <h1 class="mb-4 text-4xl font-heading font-semibold text-gradient-8 text-balance [text-shadow:0_2px_24px_oklch(0.14_0.02_75/0.65)] md:text-5xl" style="animation: rise-in 400ms var(--ease-out) 0ms both">
+        <h1
+          class="mb-4 text-4xl font-heading font-semibold text-gradient-8 text-balance [text-shadow:0_2px_24px_oklch(0.14_0.02_75/0.65)] md:text-5xl"
+          style="animation: rise-in 400ms var(--ease-out) 0ms both"
+        >
           SkaldByDash
         </h1>
-        <p class="text-base italic text-gradient-8/90 text-balance [text-shadow:0_2px_20px_oklch(0.14_0.02_75/0.75)]" style="animation: rise-in 400ms var(--ease-out) 80ms both">
-          Skald  /skôld/ — n. A Viking poet who chronicled events in verse.
+        <p
+          class="text-base italic text-gradient-8/90 text-balance [text-shadow:0_2px_20px_oklch(0.14_0.02_75/0.75)]"
+          style="animation: rise-in 400ms var(--ease-out) 80ms both"
+        >
+          Skald /skôld/ — n. A Viking poet who chronicled events in verse.
         </p>
       </div>
-    </div>
-
-    <div
-      class="hero-scroll-cue pointer-events-none absolute inset-x-0 bottom-16 z-10 flex flex-col items-center gap-1.5 text-xs tracking-wider uppercase text-gradient-8/70 [text-shadow:0_1px_12px_oklch(0.14_0.02_75/0.8)]"
-      aria-hidden="true"
-    >
-      <span>Recent writing</span>
-      <svg
-        class="h-4 w-4"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="m6 9 6 6 6-6" />
-      </svg>
     </div>
   </section>
 
@@ -79,7 +70,9 @@ const tags = getTags(recentPosts);
           class="group inline-flex items-center gap-1 text-sm no-underline text-gradient-5 hover:text-gradient-1 transition-colors duration-200"
         >
           All writing
-          <span class="nudge-right inline-block" aria-hidden="true">→</span>
+          <span class="nudge-right inline-block" aria-hidden="true">
+            →
+          </span>
         </a>
       </div>
 
@@ -95,61 +88,62 @@ const tags = getTags(recentPosts);
               All
             </button>
           </li>
-          {
-            tags.map(({ tag }) => (
-              <li>
-                <button
-                  data-tag={tag}
-                  data-cuelume-press="droplet"
-                  aria-pressed="false"
-                  class="tag-btn cursor-pointer select-none rounded-sm px-3 py-2 text-sm no-underline bg-gradient-2/10 text-gradient-6 hover:bg-gradient-2/20 active:scale-[0.96]"
-                >
-                  {tag}
-                </button>
-              </li>
-            ))
-          }
+          {tags.map(({ tag }) => (
+            <li>
+              <button
+                data-tag={tag}
+                data-cuelume-press="droplet"
+                aria-pressed="false"
+                class="tag-btn cursor-pointer select-none rounded-sm px-3 py-2 text-sm no-underline bg-gradient-2/10 text-gradient-6 hover:bg-gradient-2/20 active:scale-[0.96]"
+              >
+                {tag}
+              </button>
+            </li>
+          ))}
         </ul>
       </div>
 
       <ul class="space-y-8" id="post-list">
-        {
-          recentPosts.map((post) => {
-            const readTime = readingTime(post.body);
-            return (
-              <li
-                class="border-b border-gradient-2/10 pb-8 last:border-0"
-                data-tags={post.data.tags.join(',')}
+        {recentPosts.map((post) => {
+          const readTime = readingTime(post.body);
+          return (
+            <li
+              class="border-b border-gradient-2/10 pb-8 last:border-0"
+              data-tags={post.data.tags.join(",")}
+            >
+              <a
+                href={`/writing/${post.id}/`}
+                class="group block no-underline transition-colors duration-200"
               >
-                <a href={`/writing/${post.id}/`} class="group block no-underline transition-colors duration-200">
-                  <h3 class="mb-1.5 text-xl font-heading font-semibold text-gradient-8 group-hover:text-gradient-1 transition-colors duration-200">
-                    {post.data.title}
-                  </h3>
-                  <p class="mb-2 text-sm leading-relaxed text-pretty text-gradient-5">
-                    {post.data.description}
-                  </p>
-                  <div class="flex flex-wrap items-center gap-3 text-xs text-gradient-5">
-                    <time datetime={post.data.pubDate.toISOString()}>
-                      {formatDate(post.data.pubDate)}
-                    </time>
-                    <span aria-hidden="true" class="text-gradient-2/40">·</span>
-                    <span>{readTime} min read</span>
-                    <span aria-hidden="true" class="text-gradient-2/40">·</span>
-                    <ul class="flex flex-wrap gap-2">
-                      {
-                        post.data.tags.map((tag) => (
-                          <li class="rounded-sm bg-gradient-2/10 px-2 py-0.5 text-gradient-6">
-                            {tag}
-                          </li>
-                        ))
-                      }
-                    </ul>
-                  </div>
-                </a>
-              </li>
-            );
-          })
-        }
+                <h3 class="mb-1.5 text-xl font-heading font-semibold text-gradient-8 group-hover:text-gradient-1 transition-colors duration-200">
+                  {post.data.title}
+                </h3>
+                <p class="mb-2 text-sm leading-relaxed text-pretty text-gradient-5">
+                  {post.data.description}
+                </p>
+                <div class="flex flex-wrap items-center gap-3 text-xs text-gradient-5">
+                  <time datetime={post.data.pubDate.toISOString()}>
+                    {formatDate(post.data.pubDate)}
+                  </time>
+                  <span aria-hidden="true" class="text-gradient-2/40">
+                    ·
+                  </span>
+                  <span>{readTime} min read</span>
+                  <span aria-hidden="true" class="text-gradient-2/40">
+                    ·
+                  </span>
+                  <ul class="flex flex-wrap gap-2">
+                    {post.data.tags.map((tag) => (
+                      <li class="rounded-sm bg-gradient-2/10 px-2 py-0.5 text-gradient-6">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </a>
+            </li>
+          );
+        })}
       </ul>
 
       <p id="empty-filter" class="hidden text-sm text-gradient-5">
@@ -160,41 +154,47 @@ const tags = getTags(recentPosts);
 </Base>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
-    const filter = document.getElementById('tag-filter');
-    if (!filter || filter.dataset.bound === 'true') return;
-    filter.dataset.bound = 'true';
+  document.addEventListener("astro:page-load", () => {
+    const filter = document.getElementById("tag-filter");
+    if (!filter || filter.dataset.bound === "true") return;
+    filter.dataset.bound = "true";
 
-    const posts = Array.from(document.querySelectorAll<HTMLLIElement>('#post-list > li'));
-    const emptyFilter = document.getElementById('empty-filter');
-    const buttons = Array.from(filter.querySelectorAll<HTMLButtonElement>('.tag-btn'));
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const easing = 'cubic-bezier(0.23, 1, 0.32, 1)';
+    const posts = Array.from(
+      document.querySelectorAll<HTMLLIElement>("#post-list > li")
+    );
+    const emptyFilter = document.getElementById("empty-filter");
+    const buttons = Array.from(
+      filter.querySelectorAll<HTMLButtonElement>(".tag-btn")
+    );
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const easing = "cubic-bezier(0.23, 1, 0.32, 1)";
 
     const animMap = new Map<HTMLLIElement, Animation>();
 
-    filter.addEventListener('click', (event) => {
+    filter.addEventListener("click", (event) => {
       const btn =
         event.target instanceof Element
-          ? event.target.closest<HTMLButtonElement>('.tag-btn')
+          ? event.target.closest<HTMLButtonElement>(".tag-btn")
           : null;
       if (!btn) return;
 
       const tag = btn.dataset.tag;
 
       buttons.forEach((other) => {
-        other.classList.remove('bg-gradient-2/15', 'text-gradient-8');
-        other.classList.add('bg-gradient-2/10', 'text-gradient-6');
-        other.setAttribute('aria-pressed', 'false');
+        other.classList.remove("bg-gradient-2/15", "text-gradient-8");
+        other.classList.add("bg-gradient-2/10", "text-gradient-6");
+        other.setAttribute("aria-pressed", "false");
       });
-      btn.classList.remove('bg-gradient-2/10', 'text-gradient-6');
-      btn.classList.add('bg-gradient-2/15', 'text-gradient-8');
-      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.remove("bg-gradient-2/10", "text-gradient-6");
+      btn.classList.add("bg-gradient-2/15", "text-gradient-8");
+      btn.setAttribute("aria-pressed", "true");
 
       // FLIP: First — capture positions of currently visible posts.
       const prevTops = new Map<HTMLLIElement, number>();
       for (const post of posts) {
-        if (post.style.display !== 'none') {
+        if (post.style.display !== "none") {
           prevTops.set(post, post.getBoundingClientRect().top);
         }
       }
@@ -207,23 +207,24 @@ const tags = getTags(recentPosts);
       for (const post of posts) {
         animMap.get(post)?.cancel();
         animMap.delete(post);
-        post.style.opacity = '';
-        post.style.transform = '';
+        post.style.opacity = "";
+        post.style.transform = "";
 
-        const postTags = (post.dataset.tags ?? '').split(',').filter(Boolean);
-        const shouldShow = tag === 'all' || (tag !== undefined && postTags.includes(tag));
+        const postTags = (post.dataset.tags ?? "").split(",").filter(Boolean);
+        const shouldShow =
+          tag === "all" || (tag !== undefined && postTags.includes(tag));
         const wasVisible = prevTops.has(post);
 
         if (shouldShow) {
           visibleCount += 1;
-          post.style.display = '';
+          post.style.display = "";
           if (wasVisible) {
             staying.push(post);
           } else {
             appearing.push(post);
           }
         } else {
-          post.style.display = 'none';
+          post.style.display = "none";
         }
       }
 
@@ -236,8 +237,11 @@ const tags = getTags(recentPosts);
           if (Math.abs(deltaY) <= 0.5) continue;
 
           const anim = post.animate(
-            [{ transform: `translateY(${deltaY}px)` }, { transform: 'translateY(0)' }],
-            { duration: 320, easing },
+            [
+              { transform: `translateY(${deltaY}px)` },
+              { transform: "translateY(0)" },
+            ],
+            { duration: 320, easing }
           );
           animMap.set(post, anim);
           anim.onfinish = () => animMap.delete(post);
@@ -249,12 +253,12 @@ const tags = getTags(recentPosts);
       for (const post of appearing) {
         const anim = post.animate(
           reducedMotion
-            ? [{ opacity: '0' }, { opacity: '1' }]
+            ? [{ opacity: "0" }, { opacity: "1" }]
             : [
-                { opacity: '0', transform: 'translateY(10px)' },
-                { opacity: '1', transform: 'translateY(0)' },
+                { opacity: "0", transform: "translateY(10px)" },
+                { opacity: "1", transform: "translateY(0)" },
               ],
-          { duration: reducedMotion ? 200 : 300, easing },
+          { duration: reducedMotion ? 200 : 300, easing }
         );
         animMap.set(post, anim);
         anim.onfinish = () => animMap.delete(post);
@@ -262,7 +266,7 @@ const tags = getTags(recentPosts);
       }
 
       if (emptyFilter) {
-        emptyFilter.classList.toggle('hidden', visibleCount > 0);
+        emptyFilter.classList.toggle("hidden", visibleCount > 0);
       }
     });
   });

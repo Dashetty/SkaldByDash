@@ -1,12 +1,12 @@
 ---
-import '../styles/global.css';
-import '@fontsource-variable/lora';
-import '@fontsource/space-mono/400.css';
-import '@fontsource/space-mono/400-italic.css';
-import '@fontsource/space-mono/700.css';
-import '@fontsource/space-mono/700-italic.css';
-import { ClientRouter } from 'astro:transitions';
-import { AUTHOR, LINKS, MAILTO, SITE } from '../lib/site';
+import "../styles/global.css";
+import "@fontsource-variable/lora";
+import "@fontsource/space-mono/400.css";
+import "@fontsource/space-mono/400-italic.css";
+import "@fontsource/space-mono/700.css";
+import "@fontsource/space-mono/700-italic.css";
+import { ClientRouter } from "astro:transitions";
+import { AUTHOR, LINKS, MAILTO, SITE } from "../lib/site";
 
 const ORIGIN = Astro.site ?? new URL(SITE.fallbackUrl);
 
@@ -17,7 +17,7 @@ export interface Props {
   /** Social preview image, root-relative or absolute. Defaults to /og-default.jpg. */
   image?: string;
   /** `article` on post pages, `website` everywhere else. */
-  ogType?: 'website' | 'article';
+  ogType?: "website" | "article";
   publishedTime?: Date;
   updatedTime?: Date;
   /** Emitted as `article:tag`, one per tag. */
@@ -32,8 +32,8 @@ const {
   title,
   description = SITE.description,
   isHome = false,
-  image = '/og-default.jpg',
-  ogType = 'website',
+  image = "/og-default.jpg",
+  ogType = "website",
   publishedTime,
   updatedTime,
   articleTags = [],
@@ -45,13 +45,14 @@ const {
 // same page never gets indexed under two paths.
 const pathname = Astro.url.pathname;
 const canonical = new URL(
-  pathname.endsWith('/') ? pathname : `${pathname}/`,
-  ORIGIN,
+  pathname.endsWith("/") ? pathname : `${pathname}/`,
+  ORIGIN
 );
 
-const isHomeActive = pathname === '/';
-const isWritingActive = pathname.startsWith('/writing') || pathname.startsWith('/tags');
-const isAboutActive = pathname.startsWith('/about');
+const isHomeActive = pathname === "/";
+const isWritingActive =
+  pathname.startsWith("/writing") || pathname.startsWith("/tags");
+const isAboutActive = pathname.startsWith("/about");
 
 const pageTitle = isHome
   ? `${SITE.name} — notes on building software and learning in public`
@@ -65,9 +66,23 @@ const socialImage = new URL(image, ORIGIN);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon_io/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon_io/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon_io/favicon-16x16.png" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/images/favicon_io/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/images/favicon_io/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/images/favicon_io/favicon-16x16.png"
+    />
     <link rel="icon" href="/images/favicon_io/favicon.ico" />
     <link rel="manifest" href="/images/favicon_io/site.webmanifest" />
     <meta name="generator" content={Astro.generator} />
@@ -89,21 +104,21 @@ const socialImage = new URL(image, ORIGIN);
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={SITE.tagline} />
-    {
-      publishedTime && (
-        <meta property="article:published_time" content={publishedTime.toISOString()} />
-      )
-    }
-    {
-      updatedTime && (
-        <meta property="article:modified_time" content={updatedTime.toISOString()} />
-      )
-    }
-    {
-      articleTags.map((tag) => (
-        <meta property="article:tag" content={tag} />
-      ))
-    }
+    {publishedTime && (
+      <meta
+        property="article:published_time"
+        content={publishedTime.toISOString()}
+      />
+    )}
+    {updatedTime && (
+      <meta
+        property="article:modified_time"
+        content={updatedTime.toISOString()}
+      />
+    )}
+    {articleTags.map((tag) => (
+      <meta property="article:tag" content={tag} />
+    ))}
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
@@ -114,14 +129,19 @@ const socialImage = new URL(image, ORIGIN);
       rel="alternate"
       type="application/rss+xml"
       title={SITE.name}
-      href={new URL('/rss.xml', ORIGIN).href}
+      href={new URL("/rss.xml", ORIGIN).href}
     />
 
-    {jsonLd && <script type="application/ld+json" is:inline set:html={jsonLd} />}
+    {jsonLd && (
+      <script type="application/ld+json" is:inline set:html={jsonLd} />
+    )}
     <ClientRouter />
   </head>
-  <body class:list={[{ 'home-page': isHome }]}>
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-sm focus:bg-gradient-7 focus:px-4 focus:py-2 focus:text-sm focus:text-gradient-8 focus:outline-none focus:ring-2 focus:ring-gradient-1">
+  <body class:list={[{ "home-page": isHome }]}>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-sm focus:bg-gradient-7 focus:px-4 focus:py-2 focus:text-sm focus:text-gradient-8 focus:outline-none focus:ring-2 focus:ring-gradient-1"
+    >
       Skip to content
     </a>
     <header class="pointer-events-none fixed top-4 left-0 right-0 z-50 flex justify-center px-4">
@@ -133,12 +153,12 @@ const socialImage = new URL(image, ORIGIN);
           <li>
             <a
               href="/"
-              aria-current={isHomeActive ? 'page' : undefined}
+              aria-current={isHomeActive ? "page" : undefined}
               class:list={[
-                'nav-pill-link relative inline-block rounded-full px-4 py-1.5 text-sm no-underline active:scale-[0.96]',
+                "nav-pill-link relative inline-block rounded-full px-4 py-1.5 text-sm no-underline active:scale-[0.96]",
                 isHomeActive
-                  ? 'is-active text-gradient-8'
-                  : 'text-gradient-8/75 hover:bg-gradient-2/10 hover:text-gradient-8',
+                  ? "is-active text-gradient-8"
+                  : "text-gradient-8/75 hover:bg-gradient-2/10 hover:text-gradient-8",
               ]}
             >
               {isHomeActive && (
@@ -155,12 +175,12 @@ const socialImage = new URL(image, ORIGIN);
           <li>
             <a
               href="/writing/"
-              aria-current={isWritingActive ? 'page' : undefined}
+              aria-current={isWritingActive ? "page" : undefined}
               class:list={[
-                'nav-pill-link relative inline-block rounded-full px-4 py-1.5 text-sm no-underline active:scale-[0.96]',
+                "nav-pill-link relative inline-block rounded-full px-4 py-1.5 text-sm no-underline active:scale-[0.96]",
                 isWritingActive
-                  ? 'is-active text-gradient-8'
-                  : 'text-gradient-8/75 hover:bg-gradient-2/10 hover:text-gradient-8',
+                  ? "is-active text-gradient-8"
+                  : "text-gradient-8/75 hover:bg-gradient-2/10 hover:text-gradient-8",
               ]}
             >
               {isWritingActive && (
@@ -177,12 +197,12 @@ const socialImage = new URL(image, ORIGIN);
           <li>
             <a
               href="/about/"
-              aria-current={isAboutActive ? 'page' : undefined}
+              aria-current={isAboutActive ? "page" : undefined}
               class:list={[
-                'nav-pill-link relative inline-block rounded-full px-4 py-1.5 text-sm no-underline active:scale-[0.96]',
+                "nav-pill-link relative inline-block rounded-full px-4 py-1.5 text-sm no-underline active:scale-[0.96]",
                 isAboutActive
-                  ? 'is-active text-gradient-8'
-                  : 'text-gradient-8/75 hover:bg-gradient-2/10 hover:text-gradient-8',
+                  ? "is-active text-gradient-8"
+                  : "text-gradient-8/75 hover:bg-gradient-2/10 hover:text-gradient-8",
               ]}
             >
               {isAboutActive && (
@@ -206,6 +226,16 @@ const socialImage = new URL(image, ORIGIN);
 
     <footer class="border-t border-gradient-2/10">
       <div class="mx-auto flex max-w-4xl flex-col items-center gap-3 px-6 py-8 text-sm text-gradient-5">
+        <a
+          href={MAILTO}
+          class="inline-flex items-center gap-2 rounded-full border border-gradient-2/15 bg-gradient-2/10 px-3 py-1 text-xs no-underline text-gradient-8 transition-colors hover:border-gradient-1/40 hover:text-gradient-1"
+        >
+          <span
+            class="h-1.5 w-1.5 rounded-full bg-[#9CBA5B]"
+            aria-hidden="true"
+          ></span>
+          Open to work
+        </a>
         <ul class="flex flex-wrap items-center justify-center gap-6">
           <li>
             <a
@@ -248,53 +278,53 @@ const socialImage = new URL(image, ORIGIN);
               Email
             </a>
           </li>
-          {
-            LINKS.resume && (
-              <li>
-                <a
-                  href={LINKS.resume}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 no-underline text-gradient-5 hover:text-gradient-1 transition-colors"
-                >
-                  Resume
-                </a>
-              </li>
-            )
-          }
+          {LINKS.resume && (
+            <li>
+              <a
+                href={LINKS.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 no-underline text-gradient-5 hover:text-gradient-1 transition-colors"
+              >
+                Resume
+              </a>
+            </li>
+          )}
         </ul>
-        <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+        <p>
+          © {new Date().getFullYear()} {SITE.name}. All rights reserved.
+        </p>
       </div>
     </footer>
   </body>
 </html>
 
 <script>
-  import { bind } from 'cuelume';
+  import { bind } from "cuelume";
 
   let heroObserver: IntersectionObserver | null = null;
 
-  document.addEventListener('astro:page-load', () => {
+  document.addEventListener("astro:page-load", () => {
     bind();
 
     heroObserver?.disconnect();
     heroObserver = null;
 
-    const nav = document.querySelector<HTMLElement>('.site-nav');
-    const sentinel = document.getElementById('hero-sentinel');
+    const nav = document.querySelector<HTMLElement>(".site-nav");
+    const sentinel = document.getElementById("hero-sentinel");
     if (nav) {
-      nav.classList.remove('is-scrolled');
+      nav.classList.remove("is-scrolled");
     }
 
     if (nav && sentinel) {
       heroObserver = new IntersectionObserver(
         ([entry]) => {
           nav.classList.toggle(
-            'is-scrolled',
-            !entry.isIntersecting && entry.boundingClientRect.top <= 64,
+            "is-scrolled",
+            !entry.isIntersecting && entry.boundingClientRect.top <= 64
           );
         },
-        { rootMargin: '-64px 0px 0px 0px', threshold: 0 },
+        { rootMargin: "-64px 0px 0px 0px", threshold: 0 }
       );
       heroObserver.observe(sentinel);
     }

@@ -17,7 +17,7 @@
 @layer base {
   :root {
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    --ease-ui: cubic-bezier(.4, 0, .2, 1);
+    --ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   html {
@@ -46,11 +46,20 @@
   }
 
   @keyframes page-enter {
-    from { opacity: 0.01; }
-    to { opacity: 1; }
+    from {
+      opacity: 0.01;
+    }
+    to {
+      opacity: 1;
+    }
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-heading);
     font-weight: 600;
     line-height: 1.15;
@@ -64,8 +73,12 @@
   }
 
   @keyframes fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 
   @keyframes rise-in {
@@ -87,18 +100,24 @@
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid oklch(0.88 0.047 81 / 0.14);
   box-shadow: 0 8px 30px oklch(0.12 0.02 75 / 0.35);
-  transition: background-color 250ms var(--ease-ui), border-color 250ms var(--ease-ui), box-shadow 250ms var(--ease-ui);
+  transition:
+    background-color 250ms var(--ease-ui),
+    border-color 250ms var(--ease-ui),
+    box-shadow 250ms var(--ease-ui);
 }
 
 body:not(.home-page) .site-nav,
 body.home-page .site-nav.is-scrolled {
   background-color: oklch(0.22 0.032 77 / 0.84);
   border-color: oklch(0.704 0.074 80 / 0.22);
-  box-shadow: 0 10px 32px oklch(0.10 0.02 75 / 0.5);
+  box-shadow: 0 10px 32px oklch(0.1 0.02 75 / 0.5);
 }
 
 .nav-pill-link {
-  transition: background-color 180ms var(--ease-ui), color 180ms var(--ease-ui), transform 120ms var(--ease-ui);
+  transition:
+    background-color 180ms var(--ease-ui),
+    color 180ms var(--ease-ui),
+    transform 120ms var(--ease-ui);
 }
 
 :root {
@@ -123,7 +142,10 @@ body.home-page .site-nav.is-scrolled {
 
 /* === TAG HOVER SCALE === */
 .tag-btn {
-  transition: transform 0.12s var(--ease-ui), background-color 0.2s var(--ease-ui), color 0.2s var(--ease-ui);
+  transition:
+    transform 0.12s var(--ease-ui),
+    background-color 0.2s var(--ease-ui),
+    color 0.2s var(--ease-ui);
 }
 
 /* === DIRECTIONAL ARROW NUDGES === */
@@ -157,7 +179,11 @@ body.home-page .site-nav.is-scrolled {
   background-color: oklch(0.26 0.035 75 / 0.85);
   color: var(--color-gradient-6);
   cursor: pointer;
-  transition: opacity 160ms var(--ease-ui), transform 140ms var(--ease-out), color 160ms var(--ease-ui), background-color 160ms var(--ease-ui);
+  transition:
+    opacity 160ms var(--ease-ui),
+    transform 140ms var(--ease-out),
+    color 160ms var(--ease-ui),
+    background-color 160ms var(--ease-ui);
 }
 
 .copy-code-btn:active {
@@ -168,7 +194,10 @@ body.home-page .site-nav.is-scrolled {
   position: absolute;
   width: 0.9rem;
   height: 0.9rem;
-  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), filter 180ms var(--ease-out);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out),
+    filter 180ms var(--ease-out);
 }
 
 .copy-code-btn .icon-copy {
@@ -221,23 +250,6 @@ body.home-page .site-nav.is-scrolled {
     }
   }
 
-  .hero-scroll-cue {
-    animation: scroll-cue-fade ease-out both;
-    animation-timeline: scroll(root block);
-    animation-range: 0px 140px;
-  }
-
-  @keyframes scroll-cue-fade {
-    from {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    to {
-      opacity: 0;
-      transform: translateY(-6px);
-    }
-  }
-
   .reading-progress {
     display: block;
     position: fixed;
@@ -256,8 +268,12 @@ body.home-page .site-nav.is-scrolled {
   }
 
   @keyframes reading-progress-fill {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
   }
 }
 
@@ -317,11 +333,5 @@ body.home-page .site-nav.is-scrolled {
   }
   .reading-progress {
     display: none !important;
-  }
-  @supports (animation-timeline: scroll()) {
-    @keyframes scroll-cue-fade {
-      from { opacity: 1; transform: none; }
-      to { opacity: 0; transform: none; }
-    }
   }
 }

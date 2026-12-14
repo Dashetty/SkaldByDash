@@ -136,13 +136,20 @@ const socialImage = new URL(image, ORIGIN);
               href="/"
               aria-current={isHomeActive ? 'page' : undefined}
               class:list={[
-                'nav-pill-link inline-block rounded-full px-4 py-1.5 text-sm no-underline transition active:scale-[0.96]',
+                'nav-pill-link relative inline-block rounded-full px-4 py-1.5 text-sm no-underline active:scale-[0.96]',
                 isHomeActive
-                  ? 'is-active bg-gradient-2/20 text-gradient-8'
+                  ? 'is-active text-gradient-8'
                   : 'text-gradient-8/75 hover:bg-gradient-2/10 hover:text-gradient-8',
               ]}
             >
-              Home
+              {isHomeActive && (
+                <span
+                  class="nav-active-bg pointer-events-none absolute inset-0 rounded-full bg-gradient-2/20"
+                  aria-hidden="true"
+                  transition:name="nav-active-pill"
+                />
+              )}
+              <span class="relative z-10">Home</span>
             </a>
           </li>
           <li>
@@ -150,13 +157,20 @@ const socialImage = new URL(image, ORIGIN);
               href="/writing/"
               aria-current={isWritingActive ? 'page' : undefined}
               class:list={[
-                'nav-pill-link inline-block rounded-full px-4 py-1.5 text-sm no-underline transition active:scale-[0.96]',
+                'nav-pill-link relative inline-block rounded-full px-4 py-1.5 text-sm no-underline active:scale-[0.96]',
                 isWritingActive
-                  ? 'is-active bg-gradient-2/20 text-gradient-8'
+                  ? 'is-active text-gradient-8'
                   : 'text-gradient-8/75 hover:bg-gradient-2/10 hover:text-gradient-8',
               ]}
             >
-              Writing
+              {isWritingActive && (
+                <span
+                  class="nav-active-bg pointer-events-none absolute inset-0 rounded-full bg-gradient-2/20"
+                  aria-hidden="true"
+                  transition:name="nav-active-pill"
+                />
+              )}
+              <span class="relative z-10">Writing</span>
             </a>
           </li>
           <li>
@@ -164,13 +178,20 @@ const socialImage = new URL(image, ORIGIN);
               href="/about/"
               aria-current={isAboutActive ? 'page' : undefined}
               class:list={[
-                'nav-pill-link inline-block rounded-full px-4 py-1.5 text-sm no-underline transition active:scale-[0.96]',
+                'nav-pill-link relative inline-block rounded-full px-4 py-1.5 text-sm no-underline active:scale-[0.96]',
                 isAboutActive
-                  ? 'is-active bg-gradient-2/20 text-gradient-8'
+                  ? 'is-active text-gradient-8'
                   : 'text-gradient-8/75 hover:bg-gradient-2/10 hover:text-gradient-8',
               ]}
             >
-              About
+              {isAboutActive && (
+                <span
+                  class="nav-active-bg pointer-events-none absolute inset-0 rounded-full bg-gradient-2/20"
+                  aria-hidden="true"
+                  transition:name="nav-active-pill"
+                />
+              )}
+              <span class="relative z-10">About</span>
             </a>
           </li>
         </ul>

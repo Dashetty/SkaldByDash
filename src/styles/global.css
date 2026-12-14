@@ -93,6 +93,17 @@ body.home-page .site-nav.is-scrolled {
   transition: background-color 180ms var(--ease-ui), color 180ms var(--ease-ui), transform 120ms var(--ease-ui);
 }
 
+::view-transition-group(nav-active-pill) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(nav-active-pill),
+::view-transition-new(nav-active-pill) {
+  height: 100%;
+  width: 100%;
+}
+
 /* === TAG HOVER SCALE === */
 .tag-btn {
   transition: transform 0.12s var(--ease-ui), background-color 0.2s var(--ease-ui), color 0.2s var(--ease-ui);
@@ -166,13 +177,152 @@ body.home-page .site-nav.is-scrolled {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .nav-link:hover::after {
-    transform: scaleX(1);
+/* === DIRECTIONAL ARROW NUDGES === */
+.nudge-left,
+.nudge-right,
+.nudge-external {
+  transition: transform 160ms var(--ease-out);
+}
+
+/* === CODE BLOCK COPY BUTTON === */
+.code-block-wrap {
+  position: relative;
+  margin-bottom: 1.25em;
+}
+
+.code-block-wrap pre {
+  margin-bottom: 0;
+}
+
+.copy-code-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 6px;
+  border: 1px solid oklch(0.704 0.074 80 / 0.2);
+  background-color: oklch(0.26 0.035 75 / 0.85);
+  color: var(--color-gradient-6);
+  cursor: pointer;
+  transition: opacity 160ms var(--ease-ui), transform 140ms var(--ease-out), color 160ms var(--ease-ui), background-color 160ms var(--ease-ui);
+}
+
+.copy-code-btn:active {
+  transform: scale(0.96);
+}
+
+.copy-code-btn svg {
+  position: absolute;
+  width: 0.9rem;
+  height: 0.9rem;
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), filter 180ms var(--ease-out);
+}
+
+.copy-code-btn .icon-copy {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+.copy-code-btn .icon-check {
+  opacity: 0;
+  transform: scale(0.92);
+  filter: blur(2px);
+  color: var(--color-gradient-1);
+}
+
+.copy-code-btn[data-copied="true"] .icon-copy {
+  opacity: 0;
+  transform: scale(0.92);
+  filter: blur(2px);
+}
+
+.copy-code-btn[data-copied="true"] .icon-check {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+/* === READING PROGRESS HAIRLINE & SCROLL CUE === */
+.reading-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .hero-scroll-cue {
+    animation: scroll-cue-fade ease-out both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px 140px;
   }
 
+  @keyframes scroll-cue-fade {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
+  .reading-progress {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 60;
+    pointer-events: none;
+    background-color: var(--color-gradient-1);
+    opacity: 0.8;
+    transform-origin: left;
+    transform: scaleX(0);
+    animation: reading-progress-fill linear both;
+    animation-timeline: scroll(root block);
+  }
+
+  @keyframes reading-progress-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
   .tag-btn:hover {
     transform: scale(1.03);
+  }
+
+  .group:hover .nudge-left {
+    transform: translateX(-3px);
+  }
+
+  .group:hover .nudge-right {
+    transform: translateX(3px);
+  }
+
+  .group:hover .nudge-external {
+    transform: translate(2px, -2px);
+  }
+
+  .copy-code-btn {
+    opacity: 0;
+  }
+
+  .code-block-wrap:hover .copy-code-btn,
+  .copy-code-btn:focus-visible,
+  .copy-code-btn[data-copied="true"] {
+    opacity: 1;
+  }
+
+  .copy-code-btn:hover {
+    color: var(--color-gradient-8);
+    background-color: oklch(0.3 0.04 75 / 0.95);
   }
 }
 
@@ -183,5 +333,24 @@ body.home-page .site-nav.is-scrolled {
   }
   .hero-blob {
     animation: none !important;
+  }
+  ::view-transition-group(nav-active-pill) {
+    animation-duration: 150ms;
+    animation-timing-function: ease;
+  }
+  .nudge-left,
+  .nudge-right,
+  .nudge-external {
+    transform: none !important;
+    transition: none !important;
+  }
+  .reading-progress {
+    display: none !important;
+  }
+  @supports (animation-timeline: scroll()) {
+    @keyframes scroll-cue-fade {
+      from { opacity: 1; transform: none; }
+      to { opacity: 0; transform: none; }
+    }
   }
 }

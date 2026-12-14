@@ -20,7 +20,7 @@ const tags = getTags(await getPosts());
           <li>
             <a
               href={`/tags/${slug}/`}
-              class="inline-flex items-center gap-1.5 rounded-sm bg-gradient-2/10 px-3 py-1.5 text-sm no-underline text-gradient-6 hover:bg-gradient-2/20 transition-colors"
+              class="inline-flex items-center gap-1.5 rounded-sm bg-gradient-2/10 px-3 py-1.5 text-sm no-underline text-gradient-6 hover:bg-gradient-2/20 active:scale-[0.97] transition-[transform,background-color,color] duration-150"
             >
               {tag}
               <span class="text-xs tabular-nums text-gradient-5">({count})</span>

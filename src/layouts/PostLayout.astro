@@ -32,13 +32,15 @@ const jsonLd = serializeJsonLd(buildBlogPostingJsonLd({ post, site: Astro.site }
   articleTags={tags}
   jsonLd={jsonLd}
 >
+  <div class="reading-progress" aria-hidden="true"></div>
+
   <article class="mx-auto max-w-3xl px-6 py-12 pt-36 md:py-28">
     <a
       href="/writing/"
-      class="mb-8 inline-flex items-center gap-2 px-1 py-1 text-sm no-underline text-gradient-5 transition hover:text-gradient-1 active:scale-[0.96]"
+      class="group mb-8 inline-flex items-center gap-2 px-1 py-1 text-sm no-underline text-gradient-5 transition hover:text-gradient-1 active:scale-[0.96]"
     >
       <svg
-        class="h-4 w-4"
+        class="nudge-left h-4 w-4"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -82,7 +84,7 @@ const jsonLd = serializeJsonLd(buildBlogPostingJsonLd({ post, site: Astro.site }
               <li>
                 <a
                   href={`/tags/${tagSlug(tag)}/`}
-                  class="rounded-sm bg-gradient-2/10 px-2 py-0.5 text-xs no-underline text-gradient-6 hover:bg-gradient-2/20 transition-colors"
+                  class="inline-block rounded-sm bg-gradient-2/10 px-2 py-0.5 text-xs no-underline text-gradient-6 hover:bg-gradient-2/20 active:scale-[0.97] transition-[transform,background-color,color] duration-150"
                 >
                   {tag}
                 </a>
@@ -116,11 +118,11 @@ const jsonLd = serializeJsonLd(buildBlogPostingJsonLd({ post, site: Astro.site }
             href={LINKS.github}
             target="_blank"
             rel="noopener noreferrer me"
-            class="inline-flex items-center gap-1 no-underline text-gradient-6 transition-colors hover:text-gradient-1"
+            class="group inline-flex items-center gap-1 no-underline text-gradient-6 transition-colors hover:text-gradient-1"
           >
             GitHub
             <svg
-              class="h-3 w-3"
+              class="nudge-external h-3 w-3"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -140,11 +142,11 @@ const jsonLd = serializeJsonLd(buildBlogPostingJsonLd({ post, site: Astro.site }
                 href={LINKS.resume}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1 no-underline text-gradient-6 transition-colors hover:text-gradient-1"
+                class="group inline-flex items-center gap-1 no-underline text-gradient-6 transition-colors hover:text-gradient-1"
               >
                 Resume
                 <svg
-                  class="h-3 w-3"
+                  class="nudge-external h-3 w-3"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -180,11 +182,11 @@ const jsonLd = serializeJsonLd(buildBlogPostingJsonLd({ post, site: Astro.site }
             prevPost && (
               <a
                 href={`/writing/${prevPost.id}/`}
-                class="group inline-flex flex-col no-underline gap-1 text-gradient-5 hover:text-gradient-1 transition-colors"
+                class="group inline-flex flex-col no-underline gap-1 text-gradient-5 hover:text-gradient-1 active:scale-[0.98] transition-[transform,color] duration-150"
               >
                 <span class="inline-flex items-center gap-1 text-xs text-gradient-5/60">
                   <svg
-                    class="h-3 w-3"
+                    class="nudge-left h-3 w-3"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -208,12 +210,12 @@ const jsonLd = serializeJsonLd(buildBlogPostingJsonLd({ post, site: Astro.site }
             nextPost && (
               <a
                 href={`/writing/${nextPost.id}/`}
-                class="group inline-flex flex-col items-end no-underline gap-1 text-right text-gradient-5 hover:text-gradient-1 transition-colors sm:col-start-2"
+                class="group inline-flex flex-col items-end no-underline gap-1 text-right text-gradient-5 hover:text-gradient-1 active:scale-[0.98] transition-[transform,color] duration-150 sm:col-start-2"
               >
                 <span class="inline-flex items-center gap-1 text-xs text-gradient-5/60">
                   Older
                   <svg
-                    class="h-3 w-3"
+                    class="nudge-right h-3 w-3"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -393,3 +395,58 @@ const jsonLd = serializeJsonLd(buildBlogPostingJsonLd({ post, site: Astro.site }
     margin: 2em 0;
   }
 </style>
+
+<script>
+  import { bind } from 'cuelume';
+
+  const COPY_SVG =
+    '<svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+  const CHECK_SVG =
+    '<svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+  document.addEventListener('astro:page-load', () => {
+    const blocks = document.querySelectorAll<HTMLPreElement>('.prose-custom pre');
+    let added = false;
+
+    for (const pre of blocks) {
+      if (pre.dataset.copyBound === 'true') continue;
+      pre.dataset.copyBound = 'true';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'code-block-wrap';
+      pre.parentNode?.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-code-btn';
+      btn.setAttribute('aria-label', 'Copy code');
+      btn.setAttribute('data-cuelume-release', 'release');
+      btn.innerHTML = `${COPY_SVG}${CHECK_SVG}`;
+
+      let resetTimer: number | undefined;
+      btn.addEventListener('click', async () => {
+        const text = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.dataset.copied = 'true';
+          btn.setAttribute('aria-label', 'Copied');
+          if (resetTimer !== undefined) window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(() => {
+            delete btn.dataset.copied;
+            btn.setAttribute('aria-label', 'Copy code');
+          }, 1600);
+        } catch {
+          // Clipboard permission denied or unavailable; leave state unchanged.
+        }
+      });
+
+      wrap.appendChild(btn);
+      added = true;
+    }
+
+    if (added) {
+      bind();
+    }
+  });
+</script>

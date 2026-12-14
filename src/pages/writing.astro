@@ -16,9 +16,10 @@ const posts = await getPosts();
       </h1>
       <a
         href="/tags/"
-        class="text-sm no-underline text-gradient-5 hover:text-gradient-1 transition-colors"
+        class="group inline-flex items-center gap-1 text-sm no-underline text-gradient-5 hover:text-gradient-1 transition-colors"
       >
-        Browse by tag →
+        Browse by tag
+        <span class="nudge-right inline-block" aria-hidden="true">→</span>
       </a>
     </div>
 

@@ -30,7 +30,7 @@ const tags = getTags(recentPosts);
     </div>
 
     <div
-      class="pointer-events-none absolute inset-x-0 bottom-7 z-10 flex flex-col items-center gap-1.5 text-xs tracking-wider uppercase text-gradient-8/60"
+      class="hero-scroll-cue pointer-events-none absolute inset-x-0 bottom-7 z-10 flex flex-col items-center gap-1.5 text-xs tracking-wider uppercase text-gradient-8/60"
       aria-hidden="true"
     >
       <span>Recent writing</span>
@@ -64,9 +64,10 @@ const tags = getTags(recentPosts);
         </h2>
         <a
           href="/writing/"
-          class="text-sm no-underline text-gradient-5 hover:text-gradient-1 transition-colors duration-200"
+          class="group inline-flex items-center gap-1 text-sm no-underline text-gradient-5 hover:text-gradient-1 transition-colors duration-200"
         >
-          All writing →
+          All writing
+          <span class="nudge-right inline-block" aria-hidden="true">→</span>
         </a>
       </div>
 

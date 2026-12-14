@@ -60,7 +60,7 @@ const socialImage = new URL(image, ORIGIN);
 ---
 
 <!doctype html>
-<html lang="en" style="color-scheme: dark">
+<html lang="en" style="color-scheme: dark; background-color: oklch(0.248 0.033 77);">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -129,6 +129,7 @@ const socialImage = new URL(image, ORIGIN);
         class="site-nav pointer-events-auto flex items-center gap-1 rounded-full p-1.5"
         aria-label="Primary"
         transition:name="site-nav"
+        transition:animate="none"
       >
         <ul class="flex items-center gap-1">
           <li>
@@ -147,6 +148,7 @@ const socialImage = new URL(image, ORIGIN);
                   class="nav-active-bg pointer-events-none absolute inset-0 rounded-full bg-gradient-2/20"
                   aria-hidden="true"
                   transition:name="nav-active-pill"
+                  transition:animate="none"
                 />
               )}
               <span class="relative z-10">Home</span>
@@ -168,6 +170,7 @@ const socialImage = new URL(image, ORIGIN);
                   class="nav-active-bg pointer-events-none absolute inset-0 rounded-full bg-gradient-2/20"
                   aria-hidden="true"
                   transition:name="nav-active-pill"
+                  transition:animate="none"
                 />
               )}
               <span class="relative z-10">Writing</span>
@@ -189,6 +192,7 @@ const socialImage = new URL(image, ORIGIN);
                   class="nav-active-bg pointer-events-none absolute inset-0 rounded-full bg-gradient-2/20"
                   aria-hidden="true"
                   transition:name="nav-active-pill"
+                  transition:animate="none"
                 />
               )}
               <span class="relative z-10">About</span>

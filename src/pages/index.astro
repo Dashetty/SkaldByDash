@@ -147,18 +147,19 @@ const tags = getTags(recentPosts);
 </Base>
 
 <script>
-  const filter = document.getElementById('tag-filter');
-  const posts = Array.from(document.querySelectorAll<HTMLLIElement>('#post-list > li'));
-  const emptyFilter = document.getElementById('empty-filter');
-  const buttons = filter
-    ? Array.from(filter.querySelectorAll<HTMLButtonElement>('.tag-btn'))
-    : [];
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const easing = 'cubic-bezier(0.23, 1, 0.32, 1)';
+  document.addEventListener('astro:page-load', () => {
+    const filter = document.getElementById('tag-filter');
+    if (!filter || filter.dataset.bound === 'true') return;
+    filter.dataset.bound = 'true';
 
-  const animMap = new Map<HTMLLIElement, Animation>();
+    const posts = Array.from(document.querySelectorAll<HTMLLIElement>('#post-list > li'));
+    const emptyFilter = document.getElementById('empty-filter');
+    const buttons = Array.from(filter.querySelectorAll<HTMLButtonElement>('.tag-btn'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const easing = 'cubic-bezier(0.23, 1, 0.32, 1)';
 
-  if (filter) {
+    const animMap = new Map<HTMLLIElement, Animation>();
+
     filter.addEventListener('click', (event) => {
       const btn =
         event.target instanceof Element
@@ -251,5 +252,5 @@ const tags = getTags(recentPosts);
         emptyFilter.classList.toggle('hidden', visibleCount > 0);
       }
     });
-  }
+  });
 </script>

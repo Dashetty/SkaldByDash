@@ -5,6 +5,7 @@ import '@fontsource/space-mono/400.css';
 import '@fontsource/space-mono/400-italic.css';
 import '@fontsource/space-mono/700.css';
 import '@fontsource/space-mono/700-italic.css';
+import { ClientRouter } from 'astro:transitions';
 import { AUTHOR, LINKS, MAILTO, SITE } from '../lib/site';
 
 const ORIGIN = Astro.site ?? new URL(SITE.fallbackUrl);
@@ -117,21 +118,28 @@ const socialImage = new URL(image, ORIGIN);
     />
 
     {jsonLd && <script type="application/ld+json" is:inline set:html={jsonLd} />}
+    <ClientRouter />
   </head>
   <body class:list={[{ 'home-page': isHome }]}>
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-sm focus:bg-gradient-7 focus:px-4 focus:py-2 focus:text-sm focus:text-gradient-8 focus:outline-none focus:ring-2 focus:ring-gradient-1">
       Skip to content
     </a>
-    <header class="site-header fixed top-0 left-0 right-0 z-50">
-      <nav class="mx-auto flex max-w-4xl items-center justify-center px-6 py-5" aria-label="Primary">
-        <ul class="flex items-center gap-10">
+    <header class="pointer-events-none fixed top-4 left-0 right-0 z-50 flex justify-center px-4">
+      <nav
+        class="site-nav pointer-events-auto flex items-center gap-1 rounded-full p-1.5"
+        aria-label="Primary"
+        transition:name="site-nav"
+      >
+        <ul class="flex items-center gap-1">
           <li>
             <a
               href="/"
               aria-current={isHomeActive ? 'page' : undefined}
               class:list={[
-                'nav-link inline-block text-base no-underline text-gradient-8 transition hover:brightness-125 active:scale-[0.96]',
-                { 'is-active': isHomeActive },
+                'nav-pill-link inline-block rounded-full px-4 py-1.5 text-sm no-underline transition active:scale-[0.96]',
+                isHomeActive
+                  ? 'is-active bg-gradient-2/20 text-gradient-8'
+                  : 'text-gradient-8/75 hover:bg-gradient-2/10 hover:text-gradient-8',
               ]}
             >
               Home
@@ -142,8 +150,10 @@ const socialImage = new URL(image, ORIGIN);
               href="/writing/"
               aria-current={isWritingActive ? 'page' : undefined}
               class:list={[
-                'nav-link inline-block text-base no-underline text-gradient-8 transition hover:brightness-125 active:scale-[0.96]',
-                { 'is-active': isWritingActive },
+                'nav-pill-link inline-block rounded-full px-4 py-1.5 text-sm no-underline transition active:scale-[0.96]',
+                isWritingActive
+                  ? 'is-active bg-gradient-2/20 text-gradient-8'
+                  : 'text-gradient-8/75 hover:bg-gradient-2/10 hover:text-gradient-8',
               ]}
             >
               Writing
@@ -154,8 +164,10 @@ const socialImage = new URL(image, ORIGIN);
               href="/about/"
               aria-current={isAboutActive ? 'page' : undefined}
               class:list={[
-                'nav-link inline-block text-base no-underline text-gradient-8 transition hover:brightness-125 active:scale-[0.96]',
-                { 'is-active': isAboutActive },
+                'nav-pill-link inline-block rounded-full px-4 py-1.5 text-sm no-underline transition active:scale-[0.96]',
+                isAboutActive
+                  ? 'is-active bg-gradient-2/20 text-gradient-8'
+                  : 'text-gradient-8/75 hover:bg-gradient-2/10 hover:text-gradient-8',
               ]}
             >
               About
@@ -236,20 +248,32 @@ const socialImage = new URL(image, ORIGIN);
 
 <script>
   import { bind } from 'cuelume';
-  bind();
 
-  const header = document.querySelector<HTMLElement>('.site-header');
-  const sentinel = document.getElementById('hero-sentinel');
-  if (header && sentinel) {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        header.classList.toggle(
-          'is-scrolled',
-          !entry.isIntersecting && entry.boundingClientRect.top <= 64,
-        );
-      },
-      { rootMargin: '-64px 0px 0px 0px', threshold: 0 },
-    );
-    observer.observe(sentinel);
-  }
+  let heroObserver: IntersectionObserver | null = null;
+
+  document.addEventListener('astro:page-load', () => {
+    bind();
+
+    heroObserver?.disconnect();
+    heroObserver = null;
+
+    const nav = document.querySelector<HTMLElement>('.site-nav');
+    const sentinel = document.getElementById('hero-sentinel');
+    if (nav) {
+      nav.classList.remove('is-scrolled');
+    }
+
+    if (nav && sentinel) {
+      heroObserver = new IntersectionObserver(
+        ([entry]) => {
+          nav.classList.toggle(
+            'is-scrolled',
+            !entry.isIntersecting && entry.boundingClientRect.top <= 64,
+          );
+        },
+        { rootMargin: '-64px 0px 0px 0px', threshold: 0 },
+      );
+      heroObserver.observe(sentinel);
+    }
+  });
 </script>

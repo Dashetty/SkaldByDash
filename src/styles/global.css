@@ -24,6 +24,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     min-height: 100%;
+    scrollbar-gutter: stable;
   }
 
   body {
@@ -71,44 +72,25 @@
   }
 }
 
-/* === SITE HEADER ===
-   Fixed dark frosted bar so nav links stay crisp and legible over both the
-   bright hero mesh and scrolled article lists. */
-.site-header {
-  background-color: oklch(0.22 0.032 77 / 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid oklch(0.704 0.074 80 / 0.14);
-  transition: background-color 250ms var(--ease-ui), border-color 250ms var(--ease-ui);
+/* === FLOATING CAPSULE NAV === */
+.site-nav {
+  background-color: oklch(0.22 0.032 77 / 0.52);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid oklch(0.88 0.047 81 / 0.14);
+  box-shadow: 0 8px 30px oklch(0.12 0.02 75 / 0.35);
+  transition: background-color 250ms var(--ease-ui), border-color 250ms var(--ease-ui), box-shadow 250ms var(--ease-ui);
 }
 
-body:not(.home-page) .site-header,
-body.home-page .site-header.is-scrolled {
-  background-color: oklch(0.22 0.032 77 / 0.92);
-  border-bottom-color: oklch(0.704 0.074 80 / 0.18);
+body:not(.home-page) .site-nav,
+body.home-page .site-nav.is-scrolled {
+  background-color: oklch(0.22 0.032 77 / 0.84);
+  border-color: oklch(0.704 0.074 80 / 0.22);
+  box-shadow: 0 10px 32px oklch(0.10 0.02 75 / 0.5);
 }
 
-/* === NAV LINK UNDERLINE === */
-.nav-link {
-  position: relative;
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-  height: 1.5px;
-  background-color: var(--color-gradient-1);
-  border-radius: 1px;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s var(--ease-ui);
-}
-
-.nav-link.is-active::after {
-  transform: scaleX(1);
+.nav-pill-link {
+  transition: background-color 180ms var(--ease-ui), color 180ms var(--ease-ui), transform 120ms var(--ease-ui);
 }
 
 /* === TAG HOVER SCALE === */

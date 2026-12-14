@@ -23,6 +23,7 @@
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background-color: #2a1f0e;
     background-color: var(--color-gradient-7);
     min-height: 100%;
     scrollbar-gutter: stable;
@@ -41,6 +42,12 @@
 
   main {
     flex: 1;
+    animation: page-enter 160ms var(--ease-out);
+  }
+
+  @keyframes page-enter {
+    from { opacity: 0.01; }
+    to { opacity: 1; }
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -94,40 +101,8 @@ body.home-page .site-nav.is-scrolled {
   transition: background-color 180ms var(--ease-ui), color 180ms var(--ease-ui), transform 120ms var(--ease-ui);
 }
 
-::view-transition {
-  background-color: var(--color-gradient-7);
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  mix-blend-mode: normal;
-}
-
-::view-transition-old(root) {
-  animation: vt-fade-out 140ms var(--ease-ui) both;
-}
-
-::view-transition-new(root) {
-  animation: vt-fade-in 180ms var(--ease-out) both;
-}
-
-@keyframes vt-fade-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-
-@keyframes vt-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-::view-transition-old(site-nav) {
-  display: none;
-}
-
-::view-transition-new(site-nav) {
-  animation: none;
-  mix-blend-mode: normal;
+:root {
+  view-transition-name: none;
 }
 
 ::view-transition-group(nav-active-pill) {
@@ -327,8 +302,7 @@ body.home-page .site-nav.is-scrolled {
   .hero-media {
     animation: none !important;
   }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
+  main {
     animation-duration: 120ms;
   }
   ::view-transition-group(nav-active-pill) {

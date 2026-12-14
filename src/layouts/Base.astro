@@ -14,7 +14,7 @@ export interface Props {
   title: string;
   description?: string;
   isHome?: boolean;
-  /** Social preview image, root-relative or absolute. Defaults to /og-default.jpg. */
+  /** Social preview image, root-relative or absolute. Defaults to /og/default.png. */
   image?: string;
   /** `article` on post pages, `website` everywhere else. */
   ogType?: "website" | "article";
@@ -32,7 +32,7 @@ const {
   title,
   description = SITE.description,
   isHome = false,
-  image = "/og-default.jpg",
+  image = "/og/default.png",
   ogType = "website",
   publishedTime,
   updatedTime,

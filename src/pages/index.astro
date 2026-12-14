@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import HeroBackground from '../components/HeroBackground';
 import { formatDate, getPosts, getTags, readingTime } from '../lib/posts';
 
 const posts = await getPosts();
@@ -9,20 +8,22 @@ const tags = getTags(recentPosts);
 ---
 
 <Base title="Home" isHome={true}>
-  <section
-    class="sticky top-0 z-0 flex h-[74svh] min-h-[460px] max-h-[680px] flex-col justify-center overflow-hidden pt-16"
-    style="background: radial-gradient(ellipse at 50% 35%, oklch(0.38 0.07 80), oklch(0.248 0.033 77) 75%);"
-  >
-    <HeroBackground client:idle />
+  <section class="sticky top-0 z-0 flex h-[74svh] min-h-[460px] max-h-[680px] flex-col justify-center overflow-hidden pt-16">
+    <div class="hero-mesh" aria-hidden="true">
+      <div class="hero-blob hero-blob-1"></div>
+      <div class="hero-blob hero-blob-2"></div>
+      <div class="hero-blob hero-blob-3"></div>
+      <div class="hero-grain"></div>
+    </div>
 
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-gradient-7/10 via-gradient-7/25 to-gradient-7/90" />
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-gradient-7/65 via-gradient-7/35 to-gradient-7/95" />
 
     <div class="relative z-10 mx-auto w-full max-w-2xl px-6">
       <div class="hero-text-group">
-        <h1 class="mb-4 text-4xl font-heading font-semibold text-gradient-8 text-balance md:text-5xl" style="animation: fade-in 250ms var(--ease-out) 60ms both">
+        <h1 class="mb-4 text-4xl font-heading font-semibold text-gradient-8 text-balance md:text-5xl" style="animation: rise-in 400ms var(--ease-out) 0ms both">
           SkaldByDash
         </h1>
-        <p class="text-base italic text-gradient-8/75 text-balance" style="animation: fade-in 250ms var(--ease-out) 130ms both">
+        <p class="text-base italic text-gradient-8/80 text-balance" style="animation: rise-in 400ms var(--ease-out) 80ms both">
           Skald  /skôld/ — n. A Viking poet who chronicled events in verse.
         </p>
       </div>
@@ -53,20 +54,23 @@ const tags = getTags(recentPosts);
     id="recent-writing"
     class="relative z-10 rounded-t-3xl border-t border-gradient-2/15 bg-gradient-7 shadow-[0_-24px_60px_oklch(0.12_0.02_75/0.7)]"
   >
-    <div class="mx-auto max-w-2xl px-6 pt-12 pb-20 md:pt-16 md:pb-24">
+    <div
+      class="sheet-enter mx-auto max-w-2xl px-6 pt-12 pb-20 md:pt-16 md:pb-24"
+      style="animation: rise-in 380ms var(--ease-out) 120ms both"
+    >
       <div class="mb-6 flex items-baseline justify-between gap-4">
-        <h2 class="text-2xl font-heading font-semibold text-gradient-8" style="animation: fade-in 250ms var(--ease-out) 180ms both">
+        <h2 class="text-2xl font-heading font-semibold text-gradient-8">
           Recent Writing
         </h2>
         <a
           href="/writing/"
-          class="text-sm no-underline text-gradient-5 hover:text-gradient-1 transition-colors"
+          class="text-sm no-underline text-gradient-5 hover:text-gradient-1 transition-colors duration-200"
         >
           All writing →
         </a>
       </div>
 
-      <div class="mb-8" style="animation: fade-in 250ms var(--ease-out) 210ms both">
+      <div class="mb-8">
         <ul class="flex flex-wrap gap-2" id="tag-filter">
           <li>
             <button
@@ -97,16 +101,15 @@ const tags = getTags(recentPosts);
 
       <ul class="space-y-8" id="post-list">
         {
-          recentPosts.map((post, i) => {
+          recentPosts.map((post) => {
             const readTime = readingTime(post.body);
             return (
               <li
-                class="post-animate border-b border-gradient-2/10 pb-8 last:border-0"
+                class="border-b border-gradient-2/10 pb-8 last:border-0"
                 data-tags={post.data.tags.join(',')}
-                style={`animation: fade-in 250ms var(--ease-out) ${220 + i * 45}ms both`}
               >
-                <a href={`/writing/${post.id}/`} class="group block no-underline">
-                  <h3 class="mb-1.5 text-xl font-heading font-semibold text-gradient-8 group-hover:text-gradient-1 transition-colors">
+                <a href={`/writing/${post.id}/`} class="group block no-underline transition-colors duration-200">
+                  <h3 class="mb-1.5 text-xl font-heading font-semibold text-gradient-8 group-hover:text-gradient-1 transition-colors duration-200">
                     {post.data.title}
                   </h3>
                   <p class="mb-2 text-sm leading-relaxed text-pretty text-gradient-5">
@@ -151,55 +154,9 @@ const tags = getTags(recentPosts);
     ? Array.from(filter.querySelectorAll<HTMLButtonElement>('.tag-btn'))
     : [];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const easing = 'cubic-bezier(0.23, 1, 0.32, 1)';
 
   const animMap = new Map<HTMLLIElement, Animation>();
-
-  function animateOut(post: HTMLLIElement) {
-    animMap.get(post)?.cancel();
-    post.style.display = '';
-
-    const anim = post.animate(
-      reducedMotion
-        ? [{ opacity: '1' }, { opacity: '0' }]
-        : [
-            { opacity: '1', transform: 'translateY(0)' },
-            { opacity: '0', transform: 'translateY(-8px)' },
-          ],
-      { duration: reducedMotion ? 200 : 200, easing: 'ease-in', fill: 'forwards' },
-    );
-    animMap.set(post, anim);
-
-    anim.onfinish = () => {
-      post.style.display = 'none';
-      anim.cancel();
-      animMap.delete(post);
-    };
-  }
-
-  function animateIn(post: HTMLLIElement) {
-    animMap.get(post)?.cancel();
-    post.style.display = '';
-    post.style.opacity = '0';
-    if (!reducedMotion) post.style.transform = 'translateY(-8px)';
-    post.offsetHeight;
-
-    const anim = post.animate(
-      reducedMotion
-        ? [{ opacity: '0' }, { opacity: '1' }]
-        : [
-            { opacity: '0', transform: 'translateY(-8px)' },
-            { opacity: '1', transform: 'translateY(0)' },
-          ],
-      { duration: reducedMotion ? 200 : 260, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
-    );
-    animMap.set(post, anim);
-
-    anim.onfinish = () => {
-      post.style.opacity = '';
-      post.style.transform = '';
-      animMap.delete(post);
-    };
-  }
 
   if (filter) {
     filter.addEventListener('click', (event) => {
@@ -220,20 +177,75 @@ const tags = getTags(recentPosts);
       btn.classList.add('bg-gradient-2/15', 'text-gradient-8');
       btn.setAttribute('aria-pressed', 'true');
 
-      let visibleCount = 0;
+      // FLIP: First — capture positions of currently visible posts.
+      const prevTops = new Map<HTMLLIElement, number>();
+      for (const post of posts) {
+        if (post.style.display !== 'none') {
+          prevTops.set(post, post.getBoundingClientRect().top);
+        }
+      }
 
-      posts.forEach((post) => {
+      // Cancel active animations and apply final visibility immediately.
+      let visibleCount = 0;
+      const appearing: HTMLLIElement[] = [];
+      const staying: HTMLLIElement[] = [];
+
+      for (const post of posts) {
+        animMap.get(post)?.cancel();
+        animMap.delete(post);
+        post.style.opacity = '';
+        post.style.transform = '';
+
         const postTags = (post.dataset.tags ?? '').split(',').filter(Boolean);
         const shouldShow = tag === 'all' || (tag !== undefined && postTags.includes(tag));
-        const isVisible = post.style.display !== 'none';
+        const wasVisible = prevTops.has(post);
 
         if (shouldShow) {
           visibleCount += 1;
-          if (!isVisible) animateIn(post);
-        } else if (isVisible) {
-          animateOut(post);
+          post.style.display = '';
+          if (wasVisible) {
+            staying.push(post);
+          } else {
+            appearing.push(post);
+          }
+        } else {
+          post.style.display = 'none';
         }
-      });
+      }
+
+      // Last, Invert & Play for posts that stayed visible.
+      if (!reducedMotion) {
+        for (const post of staying) {
+          const prevTop = prevTops.get(post);
+          if (prevTop === undefined) continue;
+          const deltaY = prevTop - post.getBoundingClientRect().top;
+          if (Math.abs(deltaY) <= 0.5) continue;
+
+          const anim = post.animate(
+            [{ transform: `translateY(${deltaY}px)` }, { transform: 'translateY(0)' }],
+            { duration: 320, easing },
+          );
+          animMap.set(post, anim);
+          anim.onfinish = () => animMap.delete(post);
+          anim.oncancel = () => animMap.delete(post);
+        }
+      }
+
+      // Fade/rise in newly revealed posts.
+      for (const post of appearing) {
+        const anim = post.animate(
+          reducedMotion
+            ? [{ opacity: '0' }, { opacity: '1' }]
+            : [
+                { opacity: '0', transform: 'translateY(10px)' },
+                { opacity: '1', transform: 'translateY(0)' },
+              ],
+          { duration: reducedMotion ? 200 : 300, easing },
+        );
+        animMap.set(post, anim);
+        anim.onfinish = () => animMap.delete(post);
+        anim.oncancel = () => animMap.delete(post);
+      }
 
       if (emptyFilter) {
         emptyFilter.classList.toggle('hidden', visibleCount > 0);

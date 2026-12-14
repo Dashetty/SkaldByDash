@@ -308,6 +308,55 @@ body.home-page .site-nav.is-scrolled {
     color: var(--color-gradient-8);
     background-color: oklch(0.3 0.04 75 / 0.95);
   }
+
+  .stamp-link:hover {
+    transform: rotate(-0.8deg) translateY(-2px);
+    filter: drop-shadow(0 10px 18px oklch(0.1 0.02 75 / 0.65));
+  }
+}
+
+/* === POSTAGE STAMP STICKER === */
+.stamp-link {
+  transform: rotate(-3deg);
+  filter: drop-shadow(0 6px 14px oklch(0.1 0.02 75 / 0.55));
+  transition:
+    transform 200ms var(--ease-out),
+    filter 200ms var(--ease-out);
+}
+
+.stamp-link:active {
+  transform: rotate(-3deg) scale(0.97);
+}
+
+.stamp-sticker {
+  --r: 4px;
+  padding: 6px;
+  background-color: var(--color-gradient-8);
+  color: var(--color-gradient-7);
+  -webkit-mask:
+    radial-gradient(var(--r) at var(--r) var(--r), #0000 96%, #000)
+      calc(-1 * var(--r)) calc(-1 * var(--r)) / 100% 100%,
+    radial-gradient(var(--r) at 50% 0, #0000 96%, #000) 0 0 / 12px 100% repeat-x,
+    radial-gradient(var(--r) at 50% 100%, #0000 96%, #000) 0 100% / 12px 100%
+      repeat-x,
+    radial-gradient(var(--r) at 0 50%, #0000 96%, #000) 0 0 / 100% 12px repeat-y,
+    radial-gradient(var(--r) at 100% 50%, #0000 96%, #000) 100% 0 / 100% 12px
+      repeat-y;
+  -webkit-mask-composite: destination-in;
+  mask:
+    radial-gradient(var(--r) at 50% 0, #0000 96%, #000) 0 0 / 12px 100% repeat-x,
+    radial-gradient(var(--r) at 50% 100%, #0000 96%, #000) 0 100% / 12px 100%
+      repeat-x,
+    radial-gradient(var(--r) at 0 50%, #0000 96%, #000) 0 0 / 100% 12px repeat-y,
+    radial-gradient(var(--r) at 100% 50%, #0000 96%, #000) 100% 0 / 100% 12px
+      repeat-y;
+  mask-composite: intersect;
+}
+
+.stamp-inner {
+  border: 1px dashed oklch(0.248 0.033 77 / 0.35);
+  border-radius: 1px;
+  background-color: oklch(0.84 0.055 81);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -333,5 +382,11 @@ body.home-page .site-nav.is-scrolled {
   }
   .reading-progress {
     display: none !important;
+  }
+  .stamp-link {
+    transition: none !important;
+  }
+  .stamp-link:hover {
+    transform: rotate(-3deg);
   }
 }

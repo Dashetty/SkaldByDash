@@ -62,15 +62,13 @@ const tags = getTags(recentPosts);
       class="sheet-enter mx-auto max-w-2xl px-6 pt-20 pb-20 md:pt-16 md:pb-24"
       style="animation: rise-in 380ms var(--ease-out) 120ms both"
     >
-      <div class="mb-10 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-gradient-2/10 pb-6 text-sm">
-        <span class="inline-flex items-center gap-2 text-xs tracking-wider uppercase text-gradient-5">
-          <span
-            class="h-1.5 w-1.5 rounded-full bg-[#9CBA5B]"
-            aria-hidden="true"
-          ></span>
+      <div class="mb-10 border-b border-gradient-2/10 pb-6">
+        <p class="text-[11px] tracking-[0.14em] uppercase text-gradient-5">
           {CURRENTLY_EXPLORING.label}
-        </span>
-        <span class="text-gradient-8">{CURRENTLY_EXPLORING.topic}</span>
+        </p>
+        <p class="mt-1.5 font-heading text-lg font-semibold text-gradient-8">
+          {CURRENTLY_EXPLORING.topic}
+        </p>
       </div>
 
       <div class="mb-6 flex items-baseline justify-between gap-4">
@@ -81,7 +79,7 @@ const tags = getTags(recentPosts);
           href="/writing/"
           class="group inline-flex items-center gap-1 text-sm no-underline text-gradient-5 hover:text-gradient-1 transition-colors duration-200"
         >
-          All writing
+          All Writing
           <span class="nudge-right inline-block" aria-hidden="true">
             →
           </span>

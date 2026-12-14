@@ -228,13 +228,19 @@ const socialImage = new URL(image, ORIGIN);
       <div class="mx-auto flex max-w-4xl flex-col items-center gap-3 px-6 py-8 text-sm text-gradient-5">
         <a
           href={MAILTO}
-          class="inline-flex items-center gap-2 rounded-full border border-gradient-2/15 bg-gradient-2/10 px-3 py-1 text-xs no-underline text-gradient-8 transition-colors hover:border-gradient-1/40 hover:text-gradient-1"
+          class="stamp-link mb-2 inline-block no-underline"
+          aria-label="Open to work — send an email"
         >
-          <span
-            class="h-1.5 w-1.5 rounded-full bg-[#9CBA5B]"
-            aria-hidden="true"
-          ></span>
-          Open to work
+          <span class="stamp-sticker block">
+            <span class="stamp-inner flex flex-col items-center justify-center px-4 py-2 text-center">
+              <span class="text-[9px] tracking-[0.18em] uppercase opacity-65">
+                Available · {new Date().getFullYear()}
+              </span>
+              <span class="mt-0.5 font-heading text-xs font-semibold tracking-[0.1em] uppercase">
+                Open to Work
+              </span>
+            </span>
+          </span>
         </a>
         <ul class="flex flex-wrap items-center justify-center gap-6">
           <li>

@@ -3,6 +3,7 @@ import { Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import heroImage from "../assets/hero-inkdrum.png";
 import { formatDate, getPosts, getTags, readingTime } from "../lib/posts";
+import { CURRENTLY_EXPLORING } from "../lib/site";
 
 const posts = await getPosts();
 const recentPosts = posts.slice(0, 5);
@@ -61,6 +62,15 @@ const tags = getTags(recentPosts);
       class="sheet-enter mx-auto max-w-2xl px-6 pt-20 pb-20 md:pt-16 md:pb-24"
       style="animation: rise-in 380ms var(--ease-out) 120ms both"
     >
+      <div class="mb-10 border-b border-gradient-2/10 pb-6">
+        <p class="text-[11px] tracking-[0.14em] uppercase text-gradient-5">
+          {CURRENTLY_EXPLORING.label}
+        </p>
+        <p class="mt-1.5 font-heading text-lg font-semibold text-gradient-8">
+          {CURRENTLY_EXPLORING.topic}
+        </p>
+      </div>
+
       <div class="mb-6 flex items-baseline justify-between gap-4">
         <h2 class="text-2xl font-heading font-semibold text-gradient-8">
           Recent Writing
@@ -69,7 +79,7 @@ const tags = getTags(recentPosts);
           href="/writing/"
           class="group inline-flex items-center gap-1 text-sm no-underline text-gradient-5 hover:text-gradient-1 transition-colors duration-200"
         >
-          All writing
+          All Writing
           <span class="nudge-right inline-block" aria-hidden="true">
             →
           </span>

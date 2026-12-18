@@ -65,5 +65,5 @@ export function withShareUtm(url: string | URL): string {
 /** Shown at the top of the home page's Recent Writing sheet. */
 export const CURRENTLY_EXPLORING = {
   label: "Currently exploring",
-  topic: "Freehand Harness and its ideas",
+  topic: "Harness Leaderboard by joelniklaus",
 } as const;

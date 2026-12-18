@@ -15,7 +15,7 @@ Agent = Model + Harness.
 
 Not long ago, every other harness was launching and every nth tweet (yes, I still call it Twitter) was about how their harness makes model X do 30% better. So slowly we all moved toward the same picture, a serious harness needs multiple built-in tools, MCPs, a fixed threshold for auto-compaction and so on.
 
-Then on 1 December 2026, Microsoft and university researchers pushed this paper. The title says it all: _Freehand: The Bitter Lesson Comes to Agent Harnesses_. And now the tables have turned (slightly).
+Then on 1 December 2026, Microsoft and university researchers pushed [this paper](https://arxiv.org/pdf/2612.02442). The title says it all: _Freehand: The Bitter Lesson Comes to Agent Harnesses_. And now the tables have turned (slightly).
 
 Because the <span class="term-tip" tabindex="0" data-tip="Codex, Claude Code, Gemini CLI, OpenCode, Pi, DeepSeek Harness" aria-label="mainstream harnesses: Codex, Claude Code, Gemini CLI, OpenCode, Pi, DeepSeek Harness">mainstream harnesses</span> were baking in decisions long before the model even sees the task.
 
